@@ -53,7 +53,16 @@ def main():
     assert len(seen) == 21, len(seen)
 
     pool = eps[~eps["tconst"].isin(seen)]
-    chosen = pool.loc[sorted(random.Random(SEED).sample(list(pool.index), N))]
+    # S3E23 and S3E24 share one two-part fan-wiki page, so S3E23's recap was seen in tuning too.
+    # Such episodes are skipped and the next draw from the same random sequence takes their place
+    # (the first 30 draws of a 31-draw sample are the same as a 30-draw sample).
+    seen_recaps = set(eps[eps["tconst"].isin(seen)]["recap"])
+    draws = random.Random(SEED).sample(list(pool.index), N + 5)
+    fresh = [i for i in draws if eps.loc[i, "recap"] not in seen_recaps][:N]
+    skipped = [f"S{eps.loc[i, 'season']}E{eps.loc[i, 'episode']:02d}" for i in draws[:N]
+               if eps.loc[i, "recap"] in seen_recaps]
+    print("skipped (recap shared with a tuning episode):", skipped)
+    chosen = pool.loc[sorted(fresh)]
 
     sheet = chosen[["tconst", "season", "episode", "fan_title"]].copy()
     for col in TAG_COLUMNS:
