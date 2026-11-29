@@ -39,7 +39,8 @@ appear: their family, a friend from outside work, an ex, or a love interest, who
 **before** this case? Count visions or hallucinations of a main character's family (e.g. Jane
 seeing his dead daughter). Do **not** count: the main characters themselves; colleagues and bosses
 (see above); criminals or adversaries the team met before (e.g. Red John, serial killers, cult
-leaders); people the team meets during this case.
+leaders); people the team meets during this case; and people from the personal life of someone who
+is not a main character (e.g. Minelli's date).
 
 **Q3. FBI.**
 - `fbi_era`: does the main team itself work for the FBI in this episode?
@@ -65,11 +66,13 @@ association. Examples that don't count: an ordinary office, a law firm, a family
 family, a hospital or clinic, a prison, the police or CBI. If yes, name the world in 1–3 lowercase
 words (e.g. "orchestra", "boxing"); if no, answer "none".
 
-**Q7. Ex-cons.** `ex_cons`: list every character who is the victim, an active suspect, or a member
-of the victim's family **and** is stated to have **served prison time and been released**.
-People currently in prison, and people with only a criminal record or arrests, do **not** count.
-For each, give their name, the quote showing their prison time, a reason, and their role
-(`victim`, `suspect` or `family`).
+**Q7. Criminal past.** `ex_cons`: list each character who is the victim, an active suspect, or a
+member of the victim's family **and** is stated to have a **criminal past**: past prison time,
+prior convictions, a rap sheet or a criminal record. Being arrested for **this** episode's crime
+does not count, and neither does being suspected, violent, or tempted toward crime.
+For each candidate, give their name, the quote, a reason, their role (`victim`, `suspect` or
+`family`), and finally `qualifies`: "yes" only if the quote shows a criminal past from **before**
+this case, otherwise "no".
 Also give `killer`: the name of the person revealed as the killer ("none" if none is revealed).
 
 **Q8. Young girl.** `young_girl`: does a girl roughly under 12 have a real role (victim, witness,
@@ -80,10 +83,18 @@ Also give `jane_interacts`: does Jane directly interact with her?
 **Q9. Rival con.** `cons`: list every character who **deceives people as a practice or profession**
 and plays a real part: someone faking psychic or supernatural powers, a cult leader, someone
 selling fake cures or treatments, or a grifter or con artist. The quote must show the deception.
-Do **not** count: someone who is merely charismatic, rich or has followers; journalists or TV
-hosts; followers of a killer; a killer who only lies to cover up the murder. Many episodes have
-no rival con. For each, give their name, the quote, a reason, and their type
-(`psychic`, `cult`, or `grifter`).
+Do **not** count:
+- **Patrick Jane himself.** Jane tricks, cons and reads people in almost every episode; that is
+  never a rival con. The rival must be someone else running their **own** con.
+- someone who is merely charismatic, rich or has followers; journalists or TV hosts; followers of
+  a killer;
+- a killer or suspect who lies, hides evidence or covers up a crime: lying about a crime is not
+  running a con;
+- someone who is violent, troubled, or tempted toward crime.
+Many episodes have no rival con. For each candidate, give their name, the quote, a reason,
+`how_they_deceive` (the fake power, fake cure, cult or scam they run, or "none shown"), their type
+(`psychic`, `cult`, or `grifter`), and finally `qualifies`: "yes" only if `how_they_deceive`
+names a real con they run, otherwise "no".
 
 ## Recap
 
@@ -102,12 +113,12 @@ no rival con. For each, give their name, the quote, a reason, and their type
   "red_john": {"quote": "...", "reason": "...", "answer": "yes|no"},
   "setting": {"quote": "...", "reason": "...", "answer": "rural|suburban|urban|unclear"},
   "world": {"quote": "...", "reason": "...", "answer": "orchestra, or none"},
-  "ex_cons": [{"name": "...", "quote": "...", "reason": "...", "role": "victim|suspect|family"}],
+  "ex_cons": [{"name": "...", "quote": "...", "reason": "...", "role": "victim|suspect|family", "qualifies": "yes|no"}],
   "killer": "name, or none",
   "young_girl": {"quote": "...", "reason": "...", "who": "...", "answer": "yes|no"},
   "jane_interacts": {"quote": "...", "reason": "...", "answer": "yes|no"},
-  "cons": [{"name": "...", "quote": "...", "reason": "...", "type": "psychic|cult|grifter"}]
+  "cons": [{"name": "...", "quote": "...", "reason": "...", "how_they_deceive": "...", "type": "psychic|cult|grifter", "qualifies": "yes|no"}]
 }
 ```
 
-Use an empty list `[]` when there are no ex-cons or cons.
+Use an empty list `[]` when there are no candidates.

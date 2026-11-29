@@ -35,9 +35,11 @@ PROMPT = Path("tagging_prompt.md").read_text(encoding="utf-8")
 PROMPT_ID = hashlib.sha1(PROMPT.encode("utf-8")).hexdigest()[:8]
 
 # Prompt development uses season 3-4 episodes only (the source set, never the test set):
-#   practice: the 5 episodes the prompt was tuned on (the first pilot)
-#   check:    5 different episodes, judged fresh, to see if the tuned prompt generalises
-PRACTICE_SEED, CHECK_SEED = 7, 8
+#   practice: the 5 episodes prompt v1 was tuned on (the first pilot)
+#   check:    5 more, used to judge prompt v2 (and then to tune v3, so no longer fresh)
+#   check2:   5 more, never used for tuning, to judge prompt v3 fresh
+# Each set is drawn from the season 3-4 episodes not already in an earlier set.
+PILOT_SETS = {"practice": 7, "check": 8, "check2": 9}
 
 # Ollama's default context window is short and it silently drops whatever doesn't fit.
 # The longest recap is ~5,000 tokens and the prompt ~1,300, so leave plenty of room.
@@ -61,16 +63,15 @@ def answer(extra=None, answer_schema=YES_NO):
     return {"type": "object", "properties": props, "required": list(props)}
 
 
-def person_list(kind_field, kinds):
-    item = {
-        "type": "object",
-        "properties": {"name": {"type": "string"},
-                       "quote": {"type": "string"},
-                       "reason": {"type": "string"},
-                       kind_field: {"type": "string", "enum": kinds}},
-        "required": ["name", "quote", "reason", kind_field],
-    }
-    return {"type": "array", "items": item}
+def person_list(kind_field, kinds, extra=None):
+    """A list of candidates. Each ends with "qualifies": the model's verdict on that candidate.
+    Without it (prompt v2) the model listed people even when its own reason rejected them."""
+    props = {"name": {"type": "string"}, "quote": {"type": "string"}, "reason": {"type": "string"}}
+    for field in extra or []:
+        props[field] = {"type": "string"}
+    props[kind_field] = {"type": "string", "enum": kinds}
+    props["qualifies"] = YES_NO
+    return {"type": "array", "items": {"type": "object", "properties": props, "required": list(props)}}
 
 
 # Mirrors the "Answer format" section of tagging_prompt.md; Ollama forces the reply to match it.
@@ -91,7 +92,7 @@ SCHEMA = {
         "killer": {"type": "string"},
         "young_girl": answer(["who"]),
         "jane_interacts": answer(),
-        "cons": person_list("type", ["psychic", "cult", "grifter"]),
+        "cons": person_list("type", ["psychic", "cult", "grifter"], extra=["how_they_deceive"]),
     },
 }
 SCHEMA["required"] = list(SCHEMA["properties"])
@@ -126,8 +127,8 @@ def tag(model, recap):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pilot", choices=["practice", "check"],
-                        help="tag only 5 season 3-4 episodes: the practice set or the check set")
+    parser.add_argument("--pilot", choices=list(PILOT_SETS),
+                        help="tag only one 5-episode season 3-4 pilot set")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model name")
     args = parser.parse_args()
     model_name = args.model.replace(":", "-").replace("/", "-")
@@ -138,12 +139,14 @@ def main():
     eps["text"] = (eps["recap"].fillna("") + " " + eps["resolution"].fillna("")).str.strip()
     if args.pilot:
         source = eps[eps["season"].isin([3, 4])]
-        practice = random.Random(PRACTICE_SEED).sample(list(source.index), 5)
-        if args.pilot == "practice":
-            eps = source.loc[practice]
-        else:
-            rest = [i for i in source.index if i not in practice]
-            eps = source.loc[random.Random(CHECK_SEED).sample(rest, 5)]
+        used = []
+        for name, seed in PILOT_SETS.items():       # sets are drawn in order, without overlap
+            rest = [i for i in source.index if i not in used]
+            chosen = random.Random(seed).sample(rest, 5)
+            if name == args.pilot:
+                eps = source.loc[chosen]
+                break
+            used += chosen
 
     done = set()
     if out.exists():

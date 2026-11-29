@@ -319,6 +319,30 @@ changes. If prompt v2 still breaks the rules often on the check set, the prompt 
 (and recorded here) before the full run. The tags used in the analysis all come from one final
 prompt version.
 
+**4a. Prompt v3, after the check set.** On the check set, prompt v2 still listed a "rival con" in
+all 5 episodes, all wrongly, and listed "ex-cons" its own reasons rejected (e.g. "does not
+indicate that he served prison time", yet listed). Cause: list items had no yes/no verdict, so the
+model listed every candidate it considered. Prompt v3:
+- every candidate in the ex-con and rival-con lists ends with `qualifies: yes/no`; only "yes"
+  counts (H7 = any qualifying ex-con; H9 = any qualifying con);
+- rival-con candidates must state `how_they_deceive` before the verdict;
+- Jane's own cons never count; a killer or suspect lying about a crime, or someone violent or
+  tempted toward crime, is not a rival con (the model confused Jane conning a suspect with a con
+  being on screen);
+- people from the personal life of a non-main character (e.g. Minelli's date) don't count for H2.
+
+Because the check set was then used to write v3, it is no longer a fair test. Prompt v3 is judged
+on a **second check set** (`--pilot check2`: S4E15, S4E09, S3E24, S3E12, S3E16), never used for
+tuning.
+
+**4b. H7 widened: "ex-con" becomes "criminal past".** H7 = the victim, an active suspect or the
+victim's family has a criminal past from before the case: prison time, prior convictions, a rap
+sheet or a criminal record. Being arrested for the episode's own crime does not count.
+- **Why:** in the pilot, the victim's son had a drug-related rap sheet but the recap didn't say he
+  served time; Prabhav judged him to be exactly what the hunch is about. Recaps rarely state prison
+  time, so the narrower rule would mostly measure what recappers happen to mention.
+- H7b (red herring) is unchanged: at least one qualifying person who is not the killer.
+
 **5. Not added:** a "team shake-up" hunch (e.g. Lisbon suspended, Jane with a new team) came up
 while reviewing the pilot. Because it was formed after seeing tagger output, it is not a
 confirmatory hypothesis; if it is ever examined, it is reported as exploratory.
