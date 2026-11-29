@@ -348,6 +348,19 @@ H7 counted a homeless man with no record. Prompt v4:
   con); a professional matchmaking agency is a specialised world (War of the Roses).
 - Judged on a fresh **check3** set (S3E03, S4E19, S4E22, S3E01, S3E22), never used for tuning.
 
+**4e. Last tuning step: model comparison, then freeze.** On check3, v4 fixed its targets (e.g.
+"whose personal life") but new errors appeared, including rejecting cult leader Bret Stiles as a
+rival con. The prompt had stopped improving, which points to the 14b model's limit. Final step,
+fixed in advance:
+- Prompt v5 = v4 plus one line restating the existing rule: "a cult leader always counts".
+- `qwen2.5:14b` and `qwen2.5:32b` (split over two T4 GPUs) both tag all 20 pilot episodes plus
+  S4E03 with prompt v5, and are scored against Prabhav's answer key and the written rules.
+- The better-scoring model is used. If neither is clearly better, 14b is kept (faster).
+- **After this the prompt and model are frozen**, whatever the result. Remaining errors are
+  measured by the 30-episode hand-check, and tags with poor agreement are reported as unreliable.
+- All 21 pilot episodes have now been seen during tuning, so pilot scores are optimistic; the
+  hand-check is the honest accuracy measure.
+
 **4d. How quotes are checked (refines Amendment 2, item 4).** The fan-wiki text was scraped with
 extra spaces around links (e.g. "Erica Flynn , a murderer"), so word-for-word matching rejected
 correct quotes. Quotes are compared after removing all punctuation and spacing, and a quote is

@@ -34,3 +34,31 @@ Recorded 2026-11-29.
 
 **S3E16 Red Queen**
 - **No rival con.** An unusual episode that doesn't fit the show's formula.
+
+## check3 set (prompt v4), recorded before reading the v4 output
+
+**S3E03 The Blood on His Hands** (Prabhav's memory)
+- **Bret Stiles** appears: cult leader (Visualize), so a **rival con: yes** by the earlier ruling
+  that cult leaders count.
+- **Kristina Frye** is back, but as a **victim**: taken by Red John in an earlier season, now
+  brought back unresponsive. Expected: returning = yes, Red John = yes.
+- Open questions (Prabhav to rule): does Kristina count as a rival con here, given she's a victim
+  and unresponsive? Does she count as Jane's personal life (love interest)?
+
+**S4E19 Pink Champagne on Ice** (Prabhav's description, from an episode synopsis)
+- Murder of casino employee Ryan D'Stefano. **Jack Hellion**, a former stage magician **from Jane's
+  past**, is blackmailed into robbing the Golden Fox Casino to save his kidnapped girlfriend,
+  Holly Danvers.
+- Open questions (Prabhav to rule): is Jack Hellion Jane's personal life (someone Jane knew before
+  the case)? Is a stage magician forced into a heist a rival con?
+
+**Rulings on the open questions** (Prabhav, given after the v4 output was shared but before it was
+discussed; rulings follow the written rules):
+- Kristina Frye in S3E03 = **Jane's personal life: yes** (love interest).
+- Jack Hellion in S4E19 = **Jane's personal life: yes** (old friend from before the case).
+- Stage magic in S4E19 = **specialised world: yes**.
+- (By the rules: Kristina, a victim who isn't running a con here = not a rival con; Jack, forced
+  into a heist = not a rival con.)
+
+**S4E22 So Long, and Thanks for All the Red Snapper; S3E01 Red Sky at Night; S3E22 Rhapsody in Red**
+- Not remembered: judged from the recap evidence only.

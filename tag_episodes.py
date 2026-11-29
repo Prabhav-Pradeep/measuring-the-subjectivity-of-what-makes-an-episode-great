@@ -136,8 +136,8 @@ def tag(model, recap):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pilot", choices=list(PILOT_SETS),
-                        help="tag only one 5-episode season 3-4 pilot set")
+    parser.add_argument("--pilot", choices=list(PILOT_SETS) + ["all"],
+                        help="tag one 5-episode season 3-4 pilot set, or all of them")
     parser.add_argument("--episodes", nargs="+", metavar="SxxEyy",
                         help="tag hand-picked season 3-4 episodes, e.g. --episodes S4E03 S3E07")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model name")
@@ -171,6 +171,8 @@ def main():
                 eps = source.loc[chosen]
                 break
             used += chosen
+        if args.pilot == "all":
+            eps = source.loc[used]
 
     done = set()
     if out.exists():

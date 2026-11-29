@@ -98,6 +98,8 @@ Do **not** count:
   running a con. Living under a false identity to hide from a past crime is also not a con
   (a false identity used to swindle people is);
 - someone who is violent, troubled, or tempted toward crime.
+A **cult leader always counts**: running the cult is their con (write "runs a cult" in
+`how_they_deceive`), even if the recap doesn't describe a specific trick.
 Many episodes have no rival con. For each candidate, give their name, the quote, a reason,
 `how_they_deceive` (the fake power, fake cure, cult or scam they run, or "none shown"), their type
 (`psychic`, `cult`, or `grifter`), and finally `qualifies`: "yes" only if `how_they_deceive`
