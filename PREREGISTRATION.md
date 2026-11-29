@@ -427,3 +427,18 @@ the original results kept (`results_v1_tagger_fbi_era.csv`) and shown alongside 
   from 4 to 7 episodes; its hand-check agreement goes from 92% to 96% (still reliable).
 - **Why this is not a forking path:** the corrected value is fixed by the timeline, so there was
   no choice to make after seeing results. Both versions are reported.
+
+### Amendment 6 (2026-11-29): H5 (Cho dialogue) not tested
+
+**Decided before any Cho line counts or H5 results were computed.** No transcript has been
+analysed for this study.
+
+- **What:** H5 (Cho's share of lines, on the 38 transcript episodes) is not tested. It is
+  reported in the write-up as "not run", not as supported, dropped or can't tell.
+- **Why:** time. It needs speaker-name cleaning across 38 transcripts, and with 38 episodes it
+  had little power to detect anything but a large effect.
+- **Consequences:** the Holm family for the secondary hypotheses is the 8 that were tested
+  (H1, H2, H3, H4, H6a, H6b, H7, H8), not 9. Dropping a test can only make the remaining Holm
+  corrections slightly less strict; this is stated in the write-up. The transcript-vs-recap
+  agreement check planned in Amendment 1 also used these transcripts and is not run either; the
+  30-episode hand-check (Amendment 4) is the only check on tag accuracy.

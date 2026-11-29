@@ -122,7 +122,7 @@ print(f"{'hypothesis':12s} {'n':>3s} {'effect':>7s}   {'95% CI':^17s} {'p (1-sid
 for _, r in results.iterrows():
     print(f"{r['hypothesis']:12s} {r['n_tagged']:3d} {r['coef']:+7.2f}   "
           f"[{r['ci_low']:+.2f}, {r['ci_high']:+.2f}]  {r['p_one_sided']:11.3f} {r['p_adj']:8.3f}   {r['verdict']}")
-print("\nH1 predicts LOWER ratings; all others predict HIGHER. H5 (Cho) is a separate model, still to do.")
+print("\nH1 predicts LOWER ratings; all others predict HIGHER. H5 (Cho) not tested (Amendment 6).")
 
 out = ("results_fake" if FAKE else "results") + ("_s34" if IN_SAMPLE else "") + ".csv"
 results.round(4).to_csv(out, index=False)
