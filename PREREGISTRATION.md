@@ -141,7 +141,7 @@ Each tag is 0 or 1 unless stated otherwise.
 - **Ratings:** IMDb datasets (`title.episode`, `title.ratings`), all ~151 episodes
   (test set ~103, source set ~48).
 - **H1–H4, H6a, H6b, H7, H8, H9:** episode plot summaries (Wikipedia episode lists). The source of
-  every summary is recorded.
+  every summary is recorded. *[Changed by Amendment 1: tags now come from fan-wiki recaps.]*
 - **H5:** the 38 matched transcripts, using speaker labels. All 38 are from the test set
   (12 from S1, 20 from S2, 6 from S6).
 
@@ -158,7 +158,7 @@ Each tag is 0 or 1 unless stated otherwise.
 
 - **Confirmatory results use the test set only** (seasons 1, 2, 5, 6, 7).
 - One regression: rating z ~ H1 + H2 + H3 + H4 + H6a + H6b(3 levels) + H7 + H8 + H9 + season fixed effects,
-  with robust (HC3) standard errors.
+  with robust (HC3) standard errors. *[Amendment 1 adds log(recap words) as a control.]*
 - Tags may overlap (an episode can have several). After tagging, a co-occurrence table is
   reported; if two tags almost always appear together, their effects are flagged as not separable.
 - The same regression is run on the source set (seasons 3–4) and reported side by side, labelled
@@ -191,3 +191,46 @@ least 0.3 season-SDs above their season average; for H1, 0.3 below). For each hu
 | CI includes both 0 and 0.3 | **Can't tell**: not enough episodes to decide |
 
 For H5 (Cho, a number not a tag), "0.3" means 0.3 z per 10 percentage points of Cho's line share.
+
+## Amendments
+
+The original plan above is left as it was committed. Changes are listed here with their date and
+reason, and the original sections point to them.
+
+### Amendment 1 (2026-11-29): tagging source and a length control
+
+**Made before any ratings were seen** apart from the season 3–4 ratings disclosed in the status line.
+No tags exist yet.
+
+**1. Tags come from fan-wiki recaps, not Wikipedia.**
+- **What:** H1–H4, H6a, H6b, H7, H8 and H9 are tagged from the episode recaps on the Mentalist fan
+  wiki (thementalist.fandom.com), for **all 151 episodes**. Only the plot sections ("Recap", and
+  "Case Resolution" where it exists) are used, with no cast lists, trivia or quotes. Each page's
+  exact revision is recorded (`fanwiki.csv`, made by `fetch_fanwiki.py`). The two-part season 3
+  finale shares one page, so both parts get the same recap.
+- **Why:** the Wikipedia summaries turned out to be too thin: 21 to 725 words, median 157, with 32
+  episodes under 80 words. Many tags (ex-con, young girl, rival con) can't be seen in a two-line
+  summary. The fan-wiki recaps run 337 to 3,875 words (median 1,383).
+- **Why all 151 and not just the thin ones:** mixing sources would give some episodes much more
+  text, and so more tags, than others. One source for every episode keeps tagging conditions equal.
+- The Wikipedia summaries (`summaries.csv`) are kept for reference but are not used for tagging.
+
+**2. Recap length is added as a control.**
+- **What:** `log(recap words)` is added to the main regression. The results are also reported
+  without it, as a check.
+- **Why:** a longer recap gives more chances to spot a tag. And fans may write longer recaps for
+  episodes they loved. Together, that could link tags to high ratings for a reason that has nothing
+  to do with my hunches. Controlling for length removes that path.
+
+**3. A check of the recap tags against transcripts.**
+- **What:** the 38 episodes with transcripts are also tagged from their transcripts, and agreement
+  with the recap tags is reported per tag. The transcript tags are not used in the main analysis.
+- **Why:** this measures how much the recaps miss. If transcripts often find tags the recaps don't,
+  that tag's result is less trustworthy, and the write-up says so.
+
+**4. Where the ratings come from.**
+- Ratings are joined from IMDb's `title.ratings` file by this study's own script, after the tags
+  are frozen. The older project file `tv-script-critic/data/interim/fd_imdb_matched_v1.csv`
+  contains Mentalist ratings, so it is not opened or used.
+
+**Credit:** fan-wiki and Wikipedia text are licensed CC BY-SA; any write-up credits both sources.
