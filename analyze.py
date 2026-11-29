@@ -1,66 +1,86 @@
-import numpy as np 
-import pandas as pd 
-FAKE = True
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from statsmodels.stats.multitest import multipletests
+
+FAKE = False   # True = random ratings, for testing the code without seeing real results
+
+
+def section(title):
+    print(f"\n{'=' * 70}\n{title}\n{'=' * 70}")
+
+
+# ---------------------------------------------------------------- 1. tags + ratings
 df = pd.read_csv("tags.csv")
 if FAKE:
     rng = np.random.default_rng(0)
-    df["rating"] = rng.normal(loc=8.0, scale=0.4, size= df.shape[0])
-print(f"{df.shape}\n")
-print(df[["season", "episode", "rating"]].head())
-df["z"] = (df["rating"] - df.groupby("season")["rating"].transform("mean"))/(df.groupby("season")["rating"].transform("std"))
-print(df.groupby("season")["z"].agg(["mean", "std"]))
+    df["rating"] = rng.normal(loc=8.0, scale=0.4, size=df.shape[0])
+else:
+    ratings = pd.read_csv(
+        "../GAN_idea_for_script_writing/tv-script-critic/data/raw/imdb/title.ratings.tsv.gz",
+        sep="\t",          # IMDb files are tab-separated, not comma-separated
+        na_values="\\N",   # IMDb writes missing values as \N
+    )
+    ratings = ratings[ratings["tconst"].isin(df["tconst"])]
+    assert len(ratings) == 151, f"only {len(ratings)} of 151 episodes have a rating"
+    df = df.merge(ratings[["tconst", "averageRating", "numVotes"]], on="tconst", how="left")
+    df["rating"] = df["averageRating"]
+    assert df["rating"].notna().all()
 
+section(f"DATA ({'FAKE ratings' if FAKE else 'real IMDb ratings'})")
+print(f"Episodes: {df.shape[0]}   Columns: {df.shape[1]}")
+if not FAKE:
+    print(f"Votes per episode: median {df['numVotes'].median():.0f}, "
+          f"min {df['numVotes'].min():.0f}, max {df['numVotes'].max():.0f}")
+
+# ---------------------------------------------------------------- 2. within-season z-scores
+season_rating = df.groupby("season")["rating"]
+df["z"] = (df["rating"] - season_rating.transform("mean")) / season_rating.transform("std")
+check = df.groupby("season")["z"].agg(["mean", "std"])
+assert (check["mean"].abs() < 1e-9).all() and np.allclose(check["std"], 1)
+print("z-scores: mean 0 and SD 1 within every season (checked)")
+
+# ---------------------------------------------------------------- 3. features + test set
 df["world_first"] = (df["H6b"] == "world_first").astype(int)
 df["world_repeat"] = (df["H6b"] == "world_repeat").astype(int)
 df["log_words"] = np.log(df["recap_words"])
 
-test = df[df["season"].isin([1,2,5,6,7])]
-print(len(test))
-x_count = test[["H1","H2","H3","H4","H6a","world_first","world_repeat","H7","H8","H9","fbi_era"]].sum()
-print(x_count)
+test = df[df["season"].isin([1, 2, 5, 6, 7])]
+assert len(test) == 103
 
-import statsmodels.formula.api as smf
-formula = "z ~ H1 + H2 + H3 + H4 + H6a + world_first + world_repeat + H7 + H8 + H9 + fbi_era + log_words + C(season)"
+section("TAGGED EPISODES IN THE TEST SET (seasons 1, 2, 5, 6, 7; n = 103)")
+TAGS = ["H1", "H2", "H3", "H4", "H6a", "world_first", "world_repeat", "H7", "H8", "H9", "fbi_era"]
+counts = test[TAGS].sum()
+for tag, n in counts.items():
+    print(f"  {tag:13s} {n:3d}")
+
+# ---------------------------------------------------------------- 4. the regression
+formula = ("z ~ H1 + H2 + H3 + H4 + H6a + world_first + world_repeat + H7 + H8 + H9"
+           " + fbi_era + log_words + C(season)")
 model = smf.ols(formula, data=test).fit(cov_type="HC3")
+
+section("REGRESSION (OLS, HC3 robust standard errors)")
 print(model.summary())
 
+# ---------------------------------------------------------------- 5. one-sided p, Holm, verdicts
 DIRECTION = {"H9": +1, "H1": -1, "H2": +1, "H3": +1, "H4": +1,
              "H6a": +1, "world_first": +1, "H7": +1, "H8": +1}
-hypo = []
-coef = []
-ci_low = []
-ci_high = []
-p_one_sided = []
-for name in DIRECTION:
+rows = []
+for name, direction in DIRECTION.items():
     coeff = model.params[name]
     p2 = model.pvalues[name]
-    if np.sign(coeff) == DIRECTION[name]:
-        p1 = p2/2
-    else:
-        p1 = 1-p2/2
+    p1 = p2 / 2 if np.sign(coeff) == direction else 1 - p2 / 2
     lower, upper = model.conf_int().loc[name]
-    hypo.append(name)
-    coef.append(coeff)
-    ci_low.append(lower)
-    ci_high.append(upper)
-    p_one_sided.append(p1)
-data = {
-    "hypothesis":hypo,
-    "coef":coef,
-    "ci_low":ci_low,
-    "ci_high":ci_high,
-    "p_one_sided":p_one_sided
-}
-resultant_df = pd.DataFrame(data)
-print(resultant_df)
+    rows.append({"hypothesis": name, "n_tagged": int(counts[name]), "coef": coeff,
+                 "ci_low": lower, "ci_high": upper, "p_one_sided": p1})
+results = pd.DataFrame(rows)
 
-from statsmodels.stats.multitest import multipletests
 # H9 is primary (tested alone); the other 8 are secondary and Holm-corrected together.
 # Selected by name, so reordering DIRECTION can't let the wrong hypothesis skip the correction.
-secondary = resultant_df["hypothesis"] != "H9"
-reject, p_adj, _, _ = multipletests(resultant_df.loc[secondary, "p_one_sided"], alpha=0.05, method="holm")
-resultant_df["p_adj"] = resultant_df["p_one_sided"]          # H9 keeps its own p
-resultant_df.loc[secondary, "p_adj"] = p_adj
+secondary = results["hypothesis"] != "H9"
+_, p_adj, _, _ = multipletests(results.loc[secondary, "p_one_sided"], alpha=0.05, method="holm")
+results["p_adj"] = results["p_one_sided"]          # H9 keeps its own p
+results.loc[secondary, "p_adj"] = p_adj
 
 
 def verdict(row):
@@ -82,5 +102,15 @@ def verdict(row):
             return "can't tell"
 
 
-resultant_df["verdict"] = resultant_df.apply(verdict, axis=1)
-print(resultant_df.round(3).to_string(index=False))
+results["verdict"] = results.apply(verdict, axis=1)
+
+section("VERDICTS (effects in season-SDs; H9 primary, the rest Holm-corrected)")
+print(f"{'hypothesis':12s} {'n':>3s} {'effect':>7s}   {'95% CI':^17s} {'p (1-sided)':>11s} {'p (adj)':>8s}   verdict")
+for _, r in results.iterrows():
+    print(f"{r['hypothesis']:12s} {r['n_tagged']:3d} {r['coef']:+7.2f}   "
+          f"[{r['ci_low']:+.2f}, {r['ci_high']:+.2f}]  {r['p_one_sided']:11.3f} {r['p_adj']:8.3f}   {r['verdict']}")
+print("\nH1 predicts LOWER ratings; all others predict HIGHER. H5 (Cho) is a separate model, still to do.")
+
+out = "results_fake.csv" if FAKE else "results.csv"
+results.round(4).to_csv(out, index=False)
+print(f"\nSaved -> {out}")
