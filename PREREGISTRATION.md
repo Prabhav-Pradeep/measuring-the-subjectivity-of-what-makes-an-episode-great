@@ -409,3 +409,21 @@ analysis, note that S3E23 and S3E24 therefore get identical tags (both are in-sa
 the tagger finds fewer than half of them or more than half of its "yes" answers are wrong. The
 hypotheses of unreliable tags go in the "can't tell" bucket (Amendment 3, 4e). The tagger is not
 rerun.
+
+### Amendment 5 (2026-11-29): FBI era set from the show's timeline
+
+**Made AFTER the confirmatory results on the test set were seen.** Reported as a correction, with
+the original results kept (`results_v1_tagger_fbi_era.csv`) and shown alongside in the write-up.
+
+- **What was wrong:** `fbi_era` came from the tagger, which got it wrong on 18 of 151 episodes
+  (6 CBI-era episodes flagged as FBI era, e.g. S5E01; 10 FBI-era episodes missed). The hand-check
+  did not catch this, because it compared FBI *involvement* but never the era flag itself.
+- **Why it matters:** H3 is set to 0 in FBI-era episodes (Amendment 2), so wrong era flags both
+  zeroed out real FBI-involvement episodes and let an FBI-era episode count as H3. `fbi_era` is
+  also a control in every model.
+- **The fix:** the era is a fact of the show, not a judgment: the team works for the FBI from
+  S6E09 (after the time jump) to the end, 27 episodes. `fbi_era` is now set from season and
+  episode; H3 = `fbi_involved` on the other episodes. Nothing else changes. H3 in the test set goes
+  from 4 to 7 episodes; its hand-check agreement goes from 92% to 96% (still reliable).
+- **Why this is not a forking path:** the corrected value is fixed by the timeline, so there was
+  no choice to make after seeing results. Both versions are reported.

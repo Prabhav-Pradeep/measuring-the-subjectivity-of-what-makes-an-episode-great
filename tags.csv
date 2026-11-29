@@ -1,0 +1,152 @@
+tconst,season,episode,title,recap_words,H1,motive_domestic,suburban_family,H2,personal_who,fbi_era,fbi_involved,H3,fbi_era_tagger,H3_tagger_era,H4,returning,red_john,setting,H6a,world,H6b,H7,H7b,ex_cons,killer,H8,H8b,H9,cons,H9b
+tt1256258,1,1,Pilot,1487,1,1,0,0,,0,0,0,0,0,1,0,1,urban,0,none,none,0,0,,Linus Wagner,0,0,0,,0
+tt1256263,1,2,Red Hair and Silver Tape,2562,1,0,1,0,,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Malcolm and Sandra Boatwright,0,0,0,,0
+tt1256265,1,3,Red Tide,2999,1,0,1,0,,0,0,0,0,0,0,0,0,suburban,0,none,none,1,1,Phillip Handler,Hope,0,0,0,,0
+tt1256264,1,4,Ladies in Red,2179,1,1,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Jennifer Sands,1,1,0,,0
+tt1293993,1,5,Redwood,2468,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,none,none,1,1,Nicole Gilbert's father,Kyle,0,0,1,Rulon Farnes,1
+tt1256267,1,6,Red Handed,1141,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Daniel Cardeira,0,0,0,,0
+tt1256268,1,7,Seeing Red,1851,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Clara Tennant,0,0,0,,0
+tt1256269,1,8,The Thin Red Line,2626,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Sam Blakely,0,0,0,,0
+tt1256259,1,9,Flame Red,2761,0,0,0,0,,0,0,0,0,0,1,0,1,unclear,0,none,none,0,0,,Tommy Olds,0,0,0,,0
+tt1256266,1,10,Red Brick and Ivy,2781,0,0,0,1,Sophie Miller,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Chancellor Stern,0,0,0,,0
+tt1256260,1,11,Red John's Friends,1053,1,1,1,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,1,1,Jared Renfrew,Mrs. Renfrew,0,0,0,,0
+tt1256261,1,12,Red Rum,2332,1,0,1,0,,0,0,0,0,0,0,0,0,suburban,0,none,none,0,0,,Michael Elkins,0,0,1,Tamzin Dove,1
+tt1256262,1,13,Paint It Red,1820,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,1,Harry Lashley,Kathryn Hawkes,0,0,1,Katherine Hawkes,1
+tt1363404,1,14,Crimson Casanova,2277,1,1,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Kevin Haightly,0,0,0,,0
+tt1359259,1,15,Scarlett Fever,2037,1,1,0,0,,0,0,0,0,0,0,0,0,suburban,0,none,none,1,1,Scarlett Marquesa,Heather Prentiss,0,0,1,Scarlett Marquesa,1
+tt1386231,1,16,Bloodshot,2574,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Dan Hollenbeck,0,0,1,Dan Hollenbeck,1
+tt1388591,1,17,"Carnelian, Inc.",1624,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Randall Faulk,0,0,0,,0
+tt1406661,1,18,Russet Potatoes,1850,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,nlp,world_first,0,0,,Lindsay,0,0,1,Dr. Royston Daniel,0
+tt1388101,1,19,A Dozen Red Roses,1224,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Felicia Scott,0,0,0,,0
+tt1393554,1,20,Red Sauce,1399,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Ed Diedrikson,Gina,0,0,0,,0
+tt1421317,1,21,Miss Red,1314,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,0,Stuart Hanson,Stuart Hanson,0,0,1,Brooke Harper,1
+tt1420898,1,22,Blood Brothers,1683,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,wilderness program,world_first,0,0,,Elliot,0,0,0,,0
+tt1427586,1,23,Red John's Footsteps,1435,1,0,1,0,,0,0,0,0,0,1,1,1,suburban,0,none,none,0,0,,Dumar,0,0,0,,0
+tt1474306,2,1,Redemption,1953,1,0,1,0,,0,1,1,1,0,0,0,0,unclear,0,none,none,0,0,,Rhonda Jaffe,0,0,0,,0
+tt1481505,2,2,The Scarlet Letter,1683,1,1,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,none,0,0,0,,0
+tt1482353,2,3,Red Badge,1581,0,0,0,1,Dr. Carmen,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,William McTier,Milton Howard,1,1,0,,0
+tt1500073,2,4,Red Menace,2610,1,1,1,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Lucas Hodge,0,0,0,,0
+tt1502313,2,5,Red Scare,2722,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Drew Abner,0,0,0,,0
+tt1505708,2,6,Black Gold and Red Blood,3875,1,1,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Bill,Sandrine Gerber,1,0,0,,0
+tt1513628,2,7,Red Bulls,1158,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,none,1,0,0,,0
+tt1528628,2,8,His Red Right Hand,992,0,0,0,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,0,0,,Rebecca,0,0,0,,0
+tt1531586,2,9,A Price Above Rubies,756,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Doyle Murphy,Tom Doverton,0,0,0,,0
+tt1511266,2,10,Throwing Fire,337,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Jupiter,0,0,0,,0
+tt1540319,2,11,Rose-Colored Glasses,1054,0,0,0,0,,0,0,0,0,0,0,0,0,suburban,0,none,none,1,1,Terence Badali,Willa Brock,0,0,1,Willa Brock,1
+tt1553775,2,12,Bleeding Heart,1039,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Wilson,0,0,0,,0
+tt1554375,2,13,Redline,853,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Brad Elias,0,0,0,,0
+tt1582152,2,14,"Blood In, Blood Out",1126,0,0,0,1,none,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Frank,0,0,0,,0
+tt1581769,2,15,Red Herring,1137,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,chef,world_first,0,0,,Elisa Green,0,0,0,,0
+tt1596529,2,16,Code Red,997,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Lilith Nash,Welks,0,0,1,Welks,1
+tt1594872,2,17,The Red Box,1018,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,0,Victor Bandino,Victor Bandino,0,0,1,Inspector Francis Slocombe,1
+tt1606540,2,18,Aingavite Baa,1541,0,0,0,1,Grace Van Pelt,0,0,0,0,0,0,0,0,rural,1,none,none,1,1,Leonard Railton,Markham Willis,0,0,0,,0
+tt1605529,2,19,Blood Money,1951,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Cale Sylvan,0,0,1,Cale Sylvan,1
+tt1622474,2,20,Red All Over,645,1,1,0,0,,0,0,0,0,0,1,0,1,unclear,0,cult,world_first,0,0,,Alex,1,1,1,Bret Stiles,0
+tt1639286,2,21,18-5-4,2067,1,1,0,0,,0,0,0,0,0,0,0,0,unclear,0,coders,world_first,0,0,,Daphne Valiquette,0,0,1,Daphne Valiquette,1
+tt1638837,2,22,Red Letter,1487,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,1,Christopher Lynch,Russel Bigelow,0,0,0,,0
+tt1645654,2,23,Red Sky in the Morning,1736,0,0,0,1,Kristina Frye,0,0,0,0,0,1,1,1,unclear,0,none,none,0,0,,Red John,0,0,0,,0
+tt1692798,3,1,Red Sky At Night,608,0,0,0,1,Nadine,0,0,0,0,0,0,0,0,unclear,0,none,none,1,0,Keith,Keith,0,0,0,,0
+tt1697043,3,2,Cackle-bladder Blood,346,1,1,0,1,Danny Ruskin,0,0,0,0,0,1,1,0,unclear,0,carnival,world_first,0,0,,Landon's wife,0,0,1,Daniel Ruskin,0
+tt1718048,3,3,The Blood On His Hands,946,0,0,0,0,,0,1,1,1,0,1,1,1,unclear,0,none,none,0,0,,Herren,0,0,1,Brett Stiles,0
+tt1717496,3,4,Red Carpet Treatment,866,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Henry Dahl,Sean Meyers,0,0,0,,0
+tt1720787,3,5,The Red Ponies,733,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,boxing,world_first,0,0,,Cobb Holwell,0,0,0,,0
+tt1728930,3,6,Pink Chanel Suit,784,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,1,Raymond Tubbs,Dr. Saban,0,0,0,,0
+tt1728931,3,7,Red Hot,466,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Yuri,0,0,1,Yuri,1
+tt1756057,3,8,Ball of Fire,852,0,0,0,0,,0,0,0,1,0,0,0,0,unclear,0,none,none,0,0,,Rachel Bowman,0,0,0,,0
+tt1760286,3,9,Red Moon,804,0,0,0,0,,0,0,0,0,0,1,1,1,rural,1,none,none,0,0,,Todd Johnson,0,0,1,Ellis Mars,1
+tt1759497,3,10,Jolly Red Elf,817,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,santa society,world_first,1,0,Lailah Bloom,Lailah Bloom,0,0,1,Jack Wilder,1
+tt1770440,3,11,Bloodsport,725,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,boxing,world_repeat,1,1,Joe Reyes,Suge Lima,0,0,1,Len Artash,1
+tt1795473,3,12,Bloodhounds,660,0,0,0,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,1,0,Nilda and Esther,Nilda and Esther,0,0,0,,0
+tt1794609,3,13,Red Alert,1018,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Chief,0,0,0,,0
+tt1816379,3,14,Blood for Blood,1565,0,0,0,1,Craig O'Laughlin,0,0,0,0,0,0,0,0,suburban,0,none,none,0,0,,Marshall Gorman,0,0,0,,0
+tt1816380,3,15,Red Gold,941,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,mining,world_first,1,1,Scott Monroe,Dean Puddick,0,0,1,Wes Attwood,1
+tt1815441,3,16,Red Queen,1079,0,0,0,0,,0,0,0,0,0,1,0,1,urban,0,none,none,0,0,,none,0,0,1,Manuel Montero,1
+tt1831487,3,17,Bloodstream,1023,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Francine,0,0,0,,0
+tt1859355,3,18,The Red Mile,884,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Newsome Kirk,none,0,0,1,Owen Melling,1
+tt1858713,3,19,Every Rose Has Its Thorn,935,0,0,0,1,Sarah,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Erica,0,0,0,,0
+tt1860106,3,20,Redacted,1245,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,0,Donny Culpepper,Donny Culpepper,0,0,0,,0
+tt1884116,3,21,Like a Redheaded Stepchild,981,0,0,0,1,Rigsby's father,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Rigsby's father,Nick,0,0,0,,0
+tt1886318,3,22,Rhapsody in Red,877,0,0,0,1,Anthony's father,0,0,0,0,0,0,0,0,suburban,0,orchestra,world_first,1,1,Anthony's father,Kieran,0,0,0,,0
+tt1909672,3,23,Strawberries and Cream,1383,0,0,0,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,0,0,,Craig O'Laughlin,0,0,0,,0
+tt1909673,3,24,Strawberries and Cream,1383,0,0,0,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,0,0,,Craig O'Laughlin,0,0,0,,0
+tt1964157,4,1,Scarlet Ribbons,896,0,0,0,1,Lisbon,0,0,0,0,0,1,1,1,urban,0,none,none,0,0,,none,0,0,0,,0
+tt2008368,4,2,Little Red Book,856,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt2010716,4,3,Pretty Red Balloon,832,0,0,0,0,,0,0,0,0,0,0,0,0,suburban,0,none,none,0,0,,Jonathan,0,0,1,Nate Glass,1
+tt2010717,4,4,Ring Around the Rosie,1336,0,0,0,1,Willie Shubert,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Henry Tibbs,0,0,0,,0
+tt2032263,4,5,Blood and Sand,1342,0,0,0,1,a prosecutor,0,0,0,0,0,0,0,0,urban,0,none,none,1,1,Eddie Fish,Whit Naylor,0,0,1,William Gardner,1
+tt2069567,4,6,Where in the World is Carmine O'Brien?,1113,0,0,0,1,Tommy Lisbon,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Chad,1,1,0,,0
+tt2069566,4,7,Blinking Red Light,1473,0,0,0,0,,0,1,1,0,1,1,0,1,unclear,0,none,none,0,0,,Panzer,0,0,1,James Panzer,1
+tt2074986,4,8,Pink Tops,1309,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,1,0,Bianca,Bianca,0,0,0,,0
+tt2086717,4,9,The Redshirt,1471,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Steve Penn,0,0,0,,0
+tt2086716,4,10,Fugue In Red,683,0,0,0,0,,0,0,0,0,0,1,0,1,urban,0,none,none,1,0,Tom Wilcox,Tom Wilcox,1,1,0,,0
+tt2095455,4,11,Always Bet On Red,670,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt2111961,4,12,My Bloody Valentine,951,0,0,0,1,Craig O'Laughlin,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Nett,0,0,0,,0
+tt2125334,4,13,Red Is The New Black,1502,0,0,0,0,,0,0,0,0,0,1,0,1,urban,0,none,none,0,0,,Sasha,0,0,0,,0
+tt2125333,4,14,At First Blush,1429,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,none,none,1,1,Terry Murphy,Amy,0,0,0,,0
+tt2133043,4,15,War Of The Roses,1174,1,1,0,1,Sarah,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Erica Flynn,Greg,0,0,0,,0
+tt2169795,4,16,His Thoughts Were Red Thoughts,1472,0,0,0,0,,0,0,0,0,0,1,1,0,unclear,0,none,none,0,0,,Hill,0,0,1,Bret Stiles,0
+tt2169797,4,17,Cheap Burgundy,1441,0,0,0,0,,0,1,1,1,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt2200787,4,18,Ruddy Cheeks,1403,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Aden,Firth,0,0,1,Brother Josef,1
+tt2213959,4,19,Pink Champagne on Ice,2309,0,0,0,1,Summer Edgecombe,0,0,0,0,0,0,0,0,unclear,0,magic act,world_first,1,1,Ryan D'Stefano,Trish,0,0,0,,0
+tt2250999,4,20,Something's Rotten in Redmund,1272,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Billy and Ms. Austin,0,0,0,,0
+tt2250991,4,21,Ruby Slippers,1448,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,cabaret,world_first,1,1,Gabriel,none,0,0,0,,0
+tt2250993,4,22,"So Long, and Thanks for All the Red Snapper",1407,1,1,0,1,Greg,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Lance Gladstone,0,0,0,,0
+tt2250995,4,23,"Red Rover, Red Rover",1423,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Benjamin Marx,1,1,0,,0
+tt2250997,4,24,The Crimson Hat,1868,0,0,0,0,,0,1,1,1,0,1,1,1,unclear,0,none,none,0,0,,none,0,0,1,Lorelei,0
+tt2402469,5,1,The Crimson Ticket,1419,0,0,0,0,,0,1,1,1,0,1,0,1,unclear,0,none,none,0,0,,Tom Yannick,0,0,0,,0
+tt2402471,5,2,Devil's Cherry,1429,0,0,0,1,Charlotte,0,0,0,0,0,0,0,0,unclear,0,none,none,1,0,Betty Fulford,Betty Fulford,0,0,0,,0
+tt2402473,5,3,Not One Red Cent,1513,0,0,0,0,,0,1,1,0,1,0,0,0,urban,0,none,none,0,0,,Nancy Sterling,0,0,0,,0
+tt2402475,5,4,Blood Feud,1265,0,0,0,1,Rigsby's father,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Moss,0,0,1,Moss,1
+tt2402479,5,5,Red Dawn,1588,0,0,0,0,,0,0,0,0,0,1,0,1,unclear,0,none,none,1,0,Nathaniel Kim,Nathaniel Kim,0,0,0,,0
+tt2402477,5,6,Cherry Picked,1627,0,0,0,0,,0,1,1,0,1,0,0,0,unclear,0,none,none,1,1,Walter DeMunn,none,0,0,0,,0
+tt2315522,5,7,"If It Bleeds, It Leads",1605,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Ed Hunt,0,0,0,,0
+tt2315524,5,8,Red Sails In The Sunset,1000,0,0,0,1,Dana Martins,0,0,0,0,0,1,1,1,unclear,0,none,none,1,1,Dana Martins,none,0,0,1,Lorelei Martins,0
+tt2379112,5,9,Black Cherry,2416,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,"Dilmer, Bosch, and Phipps",0,0,0,,0
+tt2467598,5,10,Panama Red,1733,0,0,0,1,Summer Edgecombe,0,0,0,0,0,0,0,0,suburban,0,none,none,0,0,,Gold,0,0,1,Summer Edgecombe,1
+tt2467600,5,11,Days of Wine and Roses,833,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Joanna Lyle,0,0,0,,0
+tt2476018,5,12,Little Red Corvette,1387,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Tommy Volker,0,0,0,,0
+tt2591694,5,13,The Red Barn,2170,0,0,0,0,,0,0,0,0,0,1,1,1,rural,1,cult,world_repeat,1,1,Lester Bradovich,Holly Preston,0,0,1,Brett Stiles,0
+tt2618254,5,14,Red In Tooth And Claw,1079,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Paul Friedman,0,0,0,,0
+tt2618256,5,15,Red Lacquer Nail Polish,1847,0,0,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Elise Vogelson,0,0,0,,0
+tt2618262,5,16,There Will Be Blood,1572,0,0,0,1,Lorelei Martins,0,1,1,0,1,1,1,1,unclear,0,none,none,0,0,,Lorelei Martins,0,0,0,,0
+tt2618258,5,17,"Red, White and Blue",599,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,none,none,1,0,Doctor,Doctor,0,0,1,Doctor,1
+tt2618260,5,18,Behind The Red Curtain,554,0,0,0,0,,0,0,0,0,0,1,1,1,urban,0,theater,world_first,1,1,Billy Racine,Dodge,0,0,1,Dodge,1
+tt2756136,5,19,Red Letter Day,704,0,0,0,0,,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Ian,0,0,0,,0
+tt2756140,5,20,Red Velvet Cupcakes,647,1,1,0,0,,0,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Elizabeth,0,0,1,Buddy Hemming,1
+tt2756142,5,21,Red and Itchy,1383,0,0,0,0,,0,0,0,0,0,0,0,0,unclear,0,none,none,1,1,Scott Saynay,none,0,0,0,,0
+tt2756144,5,22,Red John's Rules,1360,0,0,0,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,0,0,,Miriam Gottlieb,0,0,1,Eileen's uncle,1
+tt2801444,6,1,The Desert Rose,557,0,0,0,0,,0,0,0,0,0,1,1,1,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt3073034,6,2,Black-Winged Redbird,827,0,0,0,0,,0,0,0,0,0,1,0,1,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt3073036,6,3,Wedding in Red,585,0,0,0,1,Benjamin,0,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Charlie,0,0,0,,0
+tt3120228,6,4,Red Listed,712,0,0,0,1,Rigsby and Van Pelt,0,0,0,0,0,1,1,1,unclear,0,none,none,1,1,Richard Haibach,Reede Smith,0,0,0,,0
+tt3135450,6,5,The Red Tattoo,1461,0,0,0,0,,0,0,0,0,0,1,0,1,unclear,0,none,none,0,0,,Devin Frost,0,0,0,,0
+tt3160200,6,6,Fire and Brimstone,876,0,0,0,0,,0,0,0,0,0,1,1,1,urban,0,none,none,0,0,,none,0,0,0,,0
+tt3196212,6,7,The Great Red Dragon,1580,0,0,0,0,,0,1,1,1,0,0,0,0,unclear,0,none,none,1,1,Reede Smith,Bertram,1,0,0,,0
+tt3196216,6,8,Red John (episode),2100,0,0,0,0,,0,1,1,1,0,1,1,1,unclear,0,none,none,0,0,,Thomas McAllister (Red John),0,0,1,Thomas McAllister (Red John),1
+tt3196218,6,9,My Blue Heaven,773,0,0,0,0,,1,1,0,1,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt3275750,6,10,Green Thumb,948,0,0,0,0,,1,1,0,1,0,0,0,0,urban,0,none,none,0,0,,none,0,0,0,,0
+tt3275752,6,11,White Lines,1478,0,0,0,0,,1,0,0,1,0,0,0,0,urban,0,none,none,0,0,,Krystal,0,0,0,,0
+tt3275748,6,12,Golden Hammer,1540,0,0,0,1,Osvaldo Ardiles,1,0,0,0,0,0,0,0,urban,0,none,none,0,0,,Avery Schultz,0,0,0,,0
+tt3275758,6,13,Black Helicopters,2141,0,0,0,0,,1,1,0,1,0,0,0,0,rural,1,none,none,1,0,Rachel,Rachel,0,0,0,,0
+tt3275754,6,14,Grey Water,724,0,0,0,0,,1,0,0,1,0,0,0,0,unclear,0,none,none,1,1,John Hutten,Bryce,0,0,0,,0
+tt3275756,6,15,White as the Driven Snow,777,0,0,0,0,,1,0,0,0,0,1,1,0,rural,1,none,none,0,0,,Haibach,0,0,0,,0
+tt3275760,6,16,Violets,682,0,0,0,0,,1,1,0,1,0,0,0,0,urban,0,none,none,0,0,,MacKaye,0,0,1,MacKaye,1
+tt3275762,6,17,Silver Wings of Time,992,0,0,0,1,Marcus Pike,1,0,0,1,0,0,0,0,unclear,0,none,none,0,0,,Mae Feinberg,0,0,0,,0
+tt3275770,6,18,Forest Green,1152,0,0,0,0,,1,0,0,0,0,0,0,0,rural,1,none,none,0,0,,Gregory Dyer,0,0,1,Russell,1
+tt3275768,6,19,Brown Eyed Girls,803,0,0,0,1,Pike,1,1,0,0,1,0,0,0,unclear,0,none,none,0,0,,none,1,0,1,Jesse O'Conner,1
+tt3275766,6,20,Il Tavolo Bianco,1846,0,0,0,0,,1,0,0,1,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt3275764,6,21,Black Hearts,2759,0,0,0,0,,1,0,0,1,0,0,0,0,unclear,0,none,none,1,1,Alexander Lark,none,0,0,0,,0
+tt3275772,6,22,Blue Bird,1002,0,0,0,0,,1,0,0,0,0,0,0,0,urban,0,none,none,0,0,,none,0,0,0,,0
+tt3760348,7,1,Nothing But Blue Skies,2349,0,0,0,1,Fischer's mother,1,1,0,1,0,0,0,0,urban,0,none,none,0,0,,Hunston,0,0,0,,0
+tt3775824,7,2,The Greybar Hotel,2556,0,0,0,0,,1,0,0,1,0,0,0,0,urban,0,none,none,0,0,,Cole,0,0,0,,0
+tt3775826,7,3,Orange Blossom Ice Cream,3421,0,0,0,1,Erica Flynn,1,1,0,1,0,1,1,0,urban,0,none,none,1,1,Erica Flynn,none,0,0,1,Erica Flynn,1
+tt3775830,7,4,Black Market,2937,0,0,0,0,,1,0,0,1,0,0,0,0,urban,0,gem show,world_first,0,0,,Bibby,0,0,0,,0
+tt3775832,7,5,The Silver Briefcase,2798,0,0,0,0,,1,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Raymond and Denise,0,0,0,,0
+tt4172404,7,6,Green Light,2546,0,0,0,0,,1,0,0,1,0,0,0,0,unclear,0,none,none,0,0,,Orosco,0,0,0,,0
+tt3775834,7,7,Little Yellow House,2864,0,0,0,1,Jimmy,1,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,0,,0
+tt4120498,7,8,The Whites of His Eyes,2055,0,0,0,0,,1,0,0,1,0,0,0,0,unclear,0,none,none,0,0,,Lydon,0,0,0,,0
+tt4260586,7,9,Copper Bullet,2312,0,0,0,1,Agent Peterson,1,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,1,Barsocky,1
+tt3775822,7,10,Nothing Gold Can Stay,2300,0,0,0,0,,1,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,Steve Seller,0,0,0,,0
+tt3775836,7,11,Byzantium,2676,0,0,0,0,,1,0,0,0,0,0,0,0,unclear,0,none,none,0,0,,none,0,0,1,Gabriel,1
+tt4260578,7,12,Brown Shag Carpet,2846,0,0,0,0,,1,0,0,1,0,0,0,0,suburban,0,none,none,0,0,,none,0,0,0,,0
+tt4177592,7,13,White Orchids,2286,0,0,0,0,,1,1,0,1,0,0,0,0,unclear,0,none,none,0,0,,Keller,0,0,0,,0

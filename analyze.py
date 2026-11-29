@@ -3,7 +3,14 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 
+import sys
+
 FAKE = False   # True = random ratings, for testing the code without seeing real results
+# Which seasons to analyse:  python analyze.py        -> test set (confirmatory)
+#                            python analyze.py s34    -> source set S3-4 (in-sample, where the hunches came from)
+IN_SAMPLE = len(sys.argv) > 1 and sys.argv[1].lower() == "s34"
+SEASONS = [3, 4] if IN_SAMPLE else [1, 2, 5, 6, 7]
+LABEL = "SOURCE SET, seasons 3-4 (IN-SAMPLE)" if IN_SAMPLE else "TEST SET, seasons 1, 2, 5, 6, 7"
 
 
 def section(title):
@@ -45,10 +52,10 @@ df["world_first"] = (df["H6b"] == "world_first").astype(int)
 df["world_repeat"] = (df["H6b"] == "world_repeat").astype(int)
 df["log_words"] = np.log(df["recap_words"])
 
-test = df[df["season"].isin([1, 2, 5, 6, 7])]
-assert len(test) == 103
+test = df[df["season"].isin(SEASONS)]
+assert len(test) == (48 if IN_SAMPLE else 103)
 
-section("TAGGED EPISODES IN THE TEST SET (seasons 1, 2, 5, 6, 7; n = 103)")
+section(f"TAGGED EPISODES: {LABEL}; n = {len(test)}")
 TAGS = ["H1", "H2", "H3", "H4", "H6a", "world_first", "world_repeat", "H7", "H8", "H9", "fbi_era"]
 counts = test[TAGS].sum()
 for tag, n in counts.items():
@@ -59,7 +66,7 @@ formula = ("z ~ H1 + H2 + H3 + H4 + H6a + world_first + world_repeat + H7 + H8 +
            " + fbi_era + log_words + C(season)")
 model = smf.ols(formula, data=test).fit(cov_type="HC3")
 
-section("REGRESSION (OLS, HC3 robust standard errors)")
+section(f"REGRESSION (OLS, HC3 robust standard errors): {LABEL}")
 print(model.summary())
 
 # ---------------------------------------------------------------- 5. one-sided p, Holm, verdicts
@@ -104,13 +111,15 @@ def verdict(row):
 
 results["verdict"] = results.apply(verdict, axis=1)
 
-section("VERDICTS (effects in season-SDs; H9 primary, the rest Holm-corrected)")
+section(f"VERDICTS: {LABEL} (effects in season-SDs; H9 primary, the rest Holm-corrected)")
+if IN_SAMPLE:
+    print("IN-SAMPLE: these are the episodes the hunches came from. Descriptive only; not a test.\n")
 print(f"{'hypothesis':12s} {'n':>3s} {'effect':>7s}   {'95% CI':^17s} {'p (1-sided)':>11s} {'p (adj)':>8s}   verdict")
 for _, r in results.iterrows():
     print(f"{r['hypothesis']:12s} {r['n_tagged']:3d} {r['coef']:+7.2f}   "
           f"[{r['ci_low']:+.2f}, {r['ci_high']:+.2f}]  {r['p_one_sided']:11.3f} {r['p_adj']:8.3f}   {r['verdict']}")
 print("\nH1 predicts LOWER ratings; all others predict HIGHER. H5 (Cho) is a separate model, still to do.")
 
-out = "results_fake.csv" if FAKE else "results.csv"
+out = ("results_fake" if FAKE else "results") + ("_s34" if IN_SAMPLE else "") + ".csv"
 results.round(4).to_csv(out, index=False)
 print(f"\nSaved -> {out}")
