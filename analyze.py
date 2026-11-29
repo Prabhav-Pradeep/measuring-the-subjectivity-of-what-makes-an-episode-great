@@ -123,3 +123,23 @@ print("\nH1 predicts LOWER ratings; all others predict HIGHER. H5 (Cho) is a sep
 out = ("results_fake" if FAKE else "results") + ("_s34" if IN_SAMPLE else "") + ".csv"
 results.round(4).to_csv(out, index=False)
 print(f"\nSaved -> {out}")
+
+if not IN_SAMPLE:
+    section("EXPLORATORY: H4' (H4 without Red John episodes), test set")
+    no_rj = test[test["red_john"]==0]
+    model_no_rj = smf.ols(formula, data=no_rj).fit(cov_type="HC3")
+    effect = model_no_rj.params["H4"]
+    lower, upper = model_no_rj.conf_int().loc["H4"]
+    print(f"Episodes without Red John: {len(no_rj)}   tagged H4: {no_rj['H4'].sum()}")
+    print(f"H4 effect: {effect:+.2f}  [{lower:+.2f}, {upper:+.2f}]")
+
+    section("EXPLORATORY: Red John instead of H4, test set")
+    formula_rj = formula.replace("H4", "red_john")
+    model_rj = smf.ols(formula_rj, data = test).fit(cov_type="HC3")
+    effect_rj = model_rj.params["red_john"]
+    lower_rj, upper_rj = model_rj.conf_int().loc["red_john"]
+    p2_rj = model_rj.pvalues["red_john"]
+    p1_rj = p2_rj / 2 if effect_rj > 0 else 1 - p2_rj / 2
+    print(f"Test episodes: {len(test)}   tagged Red John: {test['red_john'].sum()}")
+    print(f"Red John effect: {effect_rj:+.2f}  [{lower_rj:+.2f}, {upper_rj:+.2f}]   p (1-sided) = {p1_rj:.3f}")
+    
