@@ -381,3 +381,31 @@ sheet or a criminal record. Being arrested for the episode's own crime does not 
 **5. Not added:** a "team shake-up" hunch (e.g. Lisbon suspended, Jane with a new team) came up
 while reviewing the pilot. Because it was formed after seeing tagger output, it is not a
 confirmatory hypothesis; if it is ever examined, it is reported as exploratory.
+
+### Amendment 4 (2026-11-29): who does the hand-check, and what counts as poor agreement
+
+**Made after the full tagging run, before reading any of the model's tags for the hand-check
+episodes and before any test-set ratings were seen.**
+
+**1. The hand-check episodes.** 30 episodes drawn at random (seed 2026, `make_handcheck.py`) from
+the 130 episodes not used in prompt tuning (the 21 tuning episodes would flatter the agreement).
+The first draw included S3E23, which shares one two-part fan-wiki recap with S3E24 (a tuning
+episode), so it was replaced by the next draw in the same random sequence (S1E02). For the main
+analysis, note that S3E23 and S3E24 therefore get identical tags (both are in-sample S3).
+
+**2. Who checks.** A full manual check (30 episodes × 12 tags) was too slow for a side project, so:
+- **Claude (Opus 5.5, a much larger model than the tagger) tags the 30 episodes first**, from the
+  recaps only, using the same tag definitions, without seeing the tagger's answers.
+- The tagger's raw answers are turned into tags by the derive step (quote check per Amendment 3,
+  4d) and compared with Claude's, cell by cell.
+- **Prabhav rules on every cell where the two disagree**, from the recap and memory of the
+  episode. Where they agree, the label stands, though Prabhav may overrule any cell remembered
+  differently. The final labels are the reference.
+- **Limit (reported in the write-up):** two language models can share mistakes, so cells where both
+  agree but both are wrong will be missed. This makes the agreement figures an upper bound.
+
+**3. Poor agreement.** For each tag, the tagger is compared with the final labels. A tag is
+**unreliable** if agreement is below 80%, or, when the final labels have at least 3 "yes" cases,
+the tagger finds fewer than half of them or more than half of its "yes" answers are wrong. The
+hypotheses of unreliable tags go in the "can't tell" bucket (Amendment 3, 4e). The tagger is not
+rerun.

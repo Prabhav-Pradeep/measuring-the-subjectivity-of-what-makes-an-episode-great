@@ -1,0 +1,31 @@
+season,episode,H1_motive_domestic,H1_suburban_family,H2_personal_life,H3_fbi_involved,H4_returning,H4_red_john,H6a_setting,H6b_world,H7_criminal_past,H8_young_girl,H8b_jane_interacts,H9_rival_con,notes
+1,1,no,yes,no,no,no,yes,urban,none,no,no,no,no,"Two cases: cold-open Tolliver case (suburban; father killed daughter, wife then shot husband) and the main LA case. Motive coded for the main case (financial fraud). Returning=no because it is the pilot; red_john=yes (copycat plus Jane's backstory). H2: Jane's family only in a flashback, offscreen."
+1,2,no,no,no,no,no,no,rural,none,no,no,no,no,Vineyard in Napa; victim's family lives down a dirt road. Victim's sibling is a boy.
+1,11,yes,no,no,no,yes,yes,unclear,none,yes,no,no,no,"Mrs. Renfrew killed her husband's daughter from an affair. Jared's conviction is for this case's murder, so not a prior record."
+1,13,no,no,no,no,no,no,unclear,yes,yes,no,no,yes,"H7: victim spent six months in prison for theft. H9 borderline: Hawkes's scheme of selling forged copies to the Russian buyer. World borderline: art buyers, forger, collectors."
+1,15,yes,no,no,no,no,no,suburban,none,yes,no,no,no,Gated community. Victim's child Oscar is a boy. Affair rumours are red herrings.
+2,4,yes,yes,no,no,no,no,rural,yes,no,no,no,no,Son killed his father after taking the mistress's call. World borderline (biker gang suspects). H7: McBride acquitted; Hodge's drug charges dropped.
+2,6,yes,no,no,no,no,no,rural,none,no,yes,no,no,Killer Sandrine was having an affair with the victim. H8: victim's young daughter on the porch asks if Lisbon will bring her daddy home (age not stated).
+2,8,no,no,no,no,yes,yes,urban,none,no,no,no,no,Bosco is a colleague. Red John's mole Rebecca.
+2,14,no,no,yes,no,no,no,urban,none,no,no,no,no,H2: Cho's girlfriend appears; victim is from Cho's old gang. H7 borderline: victim was a gang member but no record is stated.
+3,14,no,yes,yes,no,no,no,suburban,none,no,yes,yes,no,"H1 motive borderline: Trina shot her father when confronted over his lie about her mother. H2: O'Laughlin, Van Pelt's fiance. H8: Trina's age not stated (treehouse, juvenile hall), clearly a child. H7 borderline: Essex awaiting trial on an electronic tag."
+3,20,no,no,no,no,yes,yes,urban,none,yes,no,no,no,Killer is the victim's girlfriend. Culpepper returns; Red John mole subplot.
+4,10,no,no,no,no,no,yes,unclear,none,yes,yes,yes,no,"World borderline (firehouse crew as suspects). H8: Lulu, the killer's daughter, Jane finds her doll (age not stated). Red John only as the old smiley face at the end."
+4,21,no,no,no,no,no,no,urban,drag cabaret,yes,no,no,no,Alley behind the theatre.
+4,23,no,no,no,no,yes,yes,unclear,none,no,yes,yes,no,"Hailey, the girl Red John sends to Jane. Abandoned warehouse."
+5,1,no,no,no,yes,yes,yes,urban,none,no,no,no,no,CBI forced to partner with the FBI. Lorelei.
+5,3,yes,no,no,yes,no,no,urban,none,no,no,no,no,Fiancee killed him because he was leaving her. FBI claims the robbery and arrests Hutten.
+5,4,no,no,yes,no,no,no,rural,none,yes,no,no,no,"H2: Rigsby's father Steve (and son). H7: Steve, a wounded victim, is called a criminal; killer Moss a small-time crook."
+5,6,yes,no,no,no,no,yes,suburban,none,yes,no,no,no,Sloan staged the kidnapping to have her husband killed. H9 borderline: a one-off fake kidnapping scheme. Lorelei search subplot.
+5,7,no,no,no,no,no,yes,not rural,none,no,no,no,no,Setting borderline (Loma Vista Point cliff road). World borderline (news station suspects). Lorelei subplot.
+5,9,no,no,no,no,no,no,suburban,none,yes,no,no,no,H7: victim busted for marijuana possession. Killed in a model home. Red John list subplot. H9: Dilmer's Ponzi schemes are only in his past.
+5,21,no,no,no,no,yes,no,suburban,none,yes,no,no,no,LaRoche's tupperware box from S3 returns.
+6,2,no,no,no,no,yes,yes,unclear,none,no,no,no,no,Sophie Miller (Jane's former psychiatrist) only found dead.
+6,4,no,no,no,no,yes,yes,unclear,none,yes,no,no,no,H7: victim Marx was imprisoned in S4. FBI investigating his death.
+6,5,yes,no,no,no,yes,yes,urban,none,no,no,no,no,Killer was the victim's ex-lover. Visualize joins the case but no cult leader appears; H9 borderline no.
+6,6,no,no,no,no,yes,yes,unclear,none,no,no,no,yes,Bret Stiles appears (cult leader).
+6,13,no,no,no,na,no,no,rural,yes,yes,no,no,no,FBI era. World borderline. H7 borderline: killer a fugitive bomber for 27 years.
+6,19,no,no,yes,na,no,no,rural,none,no,yes,no,yes,FBI era. H2: Pike (Lisbon). H9: a fake modelling agency lures the girls.
+6,20,no,no,yes,na,yes,yes,unclear,none,no,no,no,no,FBI era. H2: Pike. Trafficking ring returns from S6E19; grand jury over killing Red John.
+7,10,no,no,no,na,no,no,unclear,none,no,no,no,no,FBI era.
+7,13,no,no,yes,na,yes,no,rural,none,no,no,no,no,FBI era. H2: Lisbon's brothers. Lazarus returns.

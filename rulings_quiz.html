@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand-check rulings</title>
+<style>
+  :root { --bg:#f7f6f3; --card:#fff; --ink:#1f1f1f; --muted:#6b6b6b; --line:#e2e0da;
+          --claude:#b4572e; --qwen:#2e6db4; --own:#5a7d2e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1a; --card:#252523; --ink:#ecebe7; --muted:#a3a29c; --line:#3a3936;
+            --claude:#e08a5f; --qwen:#78a8e8; --own:#9cc46a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line);
+           padding:12px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; flex:1; }
+  .bar { width:160px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--own); transition:width .2s; }
+  button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line);
+           background:var(--card); color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  main { max-width:820px; margin:0 auto; padding:16px 20px 80px; }
+  .intro { color:var(--muted); margin:4px 0 18px; }
+  h2 { font-size:15px; margin:28px 0 4px; }
+  .rule { color:var(--muted); margin:0 0 10px; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px;
+          margin:10px 0; }
+  .card.done { border-color:var(--own); }
+  .ep { font-weight:600; margin-bottom:6px; }
+  .ep span { color:var(--muted); font-weight:400; font-size:13px; margin-left:6px; }
+  .side { display:grid; grid-template-columns:62px 1fr; gap:2px 10px; margin:4px 0; font-size:14px; }
+  .who { font-weight:600; }
+  .who.c { color:var(--claude); } .who.q { color:var(--qwen); }
+  .ans { font-weight:600; }
+  .choices { display:flex; gap:14px; margin-top:8px; flex-wrap:wrap; align-items:center; }
+  .choices label { display:flex; gap:5px; align-items:center; cursor:pointer; }
+  .choices input[type=text] { font:inherit; padding:3px 6px; width:220px; border:1px solid var(--line);
+                              border-radius:5px; background:var(--bg); color:var(--ink); }
+  #msg { color:var(--own); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hand-check rulings</h1>
+  <div class="bar"><i id="prog"></i></div>
+  <span id="count">0 / 60</span>
+  <button id="copy">Copy answers</button>
+  <button id="save" class="primary">Download rulings.csv</button>
+  <span id="msg"></span>
+</header>
+<main>
+<p class="intro">For each cell, Claude (blind, from the recap) and qwen disagree. Pick who is right, or
+write the answer yourself (e.g. <b>yes</b> / <b>no</b>). Go by your memory of the episode and the rule
+in grey. Answers are kept in this browser as you go. When done, click <b>Download rulings.csv</b> and
+put the file in the study folder (or <b>Copy answers</b> and paste them in the chat).</p>
+<div id="quiz"></div>
+</main>
+<script>
+const RULES = {
+  H1_motive_domestic: ["H1 · Domestic motive", "Does the murder's motive involve an affair, or the victim's spouse or partner?"],
+  H1_suburban_family: ["H1 · Suburban family", "Is the victim a member of a suburban family?"],
+  H2_personal_life: ["H2 · Personal life", "Does someone from a main character's personal life appear (family, ex, love interest, friend known before the case)? Main characters themselves and colleagues don't count."],
+  H3_fbi_involved: ["H3 · FBI", "Do FBI agents take part in this case's investigation (joining, taking over, obstructing)? CBI-era episodes only."],
+  H4_returning: ["H4 · Returning", "Does a criminal, case or antagonist from an earlier episode come back or play a central part?"],
+  H4_red_john: ["H4 · Red John", "Does Red John (or his network) play a part in this episode?"],
+  H6a_rural: ["H6a · Rural", "Does the main crime happen in a rural place (small town, farm, ranch, remote area)?"],
+  H6b_world: ["H6b · Specialised world", "Do the suspects form a group from one specialised world with its own roles and jargon (like an orchestra or a boxing gym)? Ordinary offices, families, police don't count."],
+  H7_criminal_past: ["H7 · Criminal past", "Does the victim, an active suspect or the victim's family have a criminal past from BEFORE this case (prison, convictions, a record)? Being arrested for this case's crime doesn't count."],
+  H8_young_girl: ["H8 · Young girl", "Does a girl roughly under 12 have a real role?"],
+  H8b_jane_interacts: ["H8b · Jane and the girl", "Does Jane directly interact with her?"],
+  H9_rival_con: ["H9 · Rival con (primary)", "Does someone other than Jane run a con: fake psychic powers, a cult, a grifter, a fake cure or a fake scheme? Lying to cover up a crime doesn't count."],
+};
+const NOQUOTE = "said yes, but its quote isn't in the recap word for word, so it counts as no";
+// [row, episode, title, tag, claude answer, claude reason, qwen answer, qwen evidence]
+const ITEMS = [
+ [0,"S1E01","Pilot","H1_motive_domestic","no","Main case motive is financial fraud (Wagner killed his partner to hide it). In the cold-open Tolliver case the father killed his daughter (though the wife then shot her husband).","yes","Quotes the cold open: \"did you kill your daughter?\""],
+ [1,"S1E15","Scarlett Fever","H1_motive_domestic","no","Heather killed Scarlett for selling the pills behind her daughter's death; the affair rumours are red herrings.","yes","Quotes Heather's daughter getting the pills that came from Scarlett."],
+ [2,"S3E14","Blood for Blood","H1_motive_domestic","yes","Borderline: Trina shot her dad when he blew up after she asked about her mother's (his wife's) death.","no","No affair or spouse motive."],
+ [3,"S3E20","Redacted","H1_motive_domestic","yes","Killer Heather is the victim's girlfriend, after the hidden $2M.","no","No affair or spouse motive."],
+ [4,"S5E03","Not One Red Cent","H1_motive_domestic","yes","Fiancée Nancy shot Ernie because he was planning to leave her.","no","No affair or spouse motive."],
+ [5,"S5E06","Cherry Picked","H1_motive_domestic","yes","Sloan planned the kidnapping to have her husband Gary killed (the murdered person is the security guard).","no","No affair or spouse motive."],
+ [6,"S6E05","The Red Tattoo","H1_motive_domestic","yes","Parkman and Frost were ex-lovers; Frost was blackmailing him over the relationship.","no","No affair or spouse motive."],
+ [7,"S1E01","Pilot","H1_suburban_family","yes","Cold-open victim Mercy Tolliver, a girl from a \"neighborhood\", killed by her father.","no","\"Neighborhood\" doesn't say suburban."],
+ [8,"S1E02","Red Hair and Silver Tape","H1_suburban_family","no","Melanie's family lives down a dirt road in Napa wine country (rural).","yes","\"Her parents... informs them that their daughter, Melanie, has been found dead.\""],
+ [9,"S1E11","Red John's Friends","H1_suburban_family","no","Undine, the housekeeper's daughter, was killed at her rich employer's home.","yes","Quotes Undine being killed by Mrs. Renfrew."],
+ [10,"S1E15","Scarlett Fever","H1_suburban_family","yes","Scarlett is a wife and mother in a gated community (Villa Marsante Estates).","no","Its quote describes a luxury mansion, not a suburban family."],
+ [11,"S3E14","Blood for Blood","H1_suburban_family","yes","Justin DeGeorge, a father killed at home with his daughter there.","no",NOQUOTE],
+ [12,"S6E04","Red Listed","H2_personal_life","no","Only Rigsby and Van Pelt's wedding (main characters themselves don't count); Hightower is a former boss.","yes","\"Rigsby and Van Pelt have just gotten married.\""],
+ [13,"S6E20","Il Tavolo Bianco","H2_personal_life","yes","Pike, Lisbon's boyfriend, appears and wants her to move to D.C.","no","Found no personal-life character."],
+ [14,"S7E13","White Orchids","H2_personal_life","yes","Lisbon's brothers Skype her and come to the wedding.","no","Found no personal-life character."],
+ [15,"S5E01","The Crimson Ticket","H3_fbi_involved","yes","The CBI is forced to partner with the FBI on the murder.","left out","Thought the team itself was FBI in this episode (it's season 5, still CBI), so H3 is skipped."],
+ [16,"S5E06","Cherry Picked","H3_fbi_involved","no","The FBI only shows up in the Lorelei subplot (blackmailing a prison driver), not in this case.","yes","\"the FBI used that inside information... blackmailing him\""],
+ [17,"S6E04","Red Listed","H3_fbi_involved","yes","Opens with the FBI investigating Marx's death; FBI agent Reede Smith at the scene.","no","Only the FBI being kept updated on the case."],
+ [18,"S3E20","Redacted","H4_returning","yes","Burglar Donny Culpepper is back from \"A Price Above Rubies\"; the hunt for Red John's mole continues.","no","Nothing from an earlier episode."],
+ [19,"S4E23","Red Rover, Red Rover","H4_returning","yes","Red John sends a girl to taunt Jane on the anniversary.","no",NOQUOTE + " (it wrote \"Red John is mentioned multiple times\")"],
+ [20,"S5E01","The Crimson Ticket","H4_returning","yes","Lorelei (Red John's associate from the S4 finale) is central.","no","Nothing from an earlier episode."],
+ [21,"S5E21","Red and Itchy","H4_returning","yes","LaRoche's tupperware box from season 3 is stolen; the Volker leak.","no","Nothing from an earlier episode."],
+ [22,"S6E02","Black-Winged Redbird","H4_returning","yes","Red John kills Sophie Miller; the Red John suspects.","no","Nothing from an earlier episode."],
+ [23,"S6E05","The Red Tattoo","H4_returning","yes","Visualize and Red John suspect Haffner join the case; Tinsley is killed, possibly by Red John.","no","Nothing from an earlier episode."],
+ [24,"S6E20","Il Tavolo Bianco","H4_returning","yes","The trafficking ring from S6E19 continues; a grand jury over Jane killing Red John.","no","Nothing from an earlier episode."],
+ [25,"S7E13","White Orchids","H4_returning","yes","Serial killer Lazarus (from the previous episode) comes back for Jane.","no","Nothing from an earlier episode."],
+ [26,"S3E20","Redacted","H4_red_john","yes","Jane is hunting Red John's mole in the CBI (subplot).","no","No Red John."],
+ [27,"S4E10","Fugue In Red","H4_red_john","no","Only Red John's old smiley face at Jane's house, at the very end, brings his memory back.","yes","Jane sees the Red John signature."],
+ [28,"S4E23","Red Rover, Red Rover","H4_red_john","yes","Red John sends Hailey to taunt Jane: \"Do you give up yet?\"","no",NOQUOTE + " (it wrote \"Red John is mentioned multiple times\")"],
+ [29,"S5E06","Cherry Picked","H4_red_john","yes","Jane's search for Lorelei, Red John's associate (subplot).","no","No Red John."],
+ [30,"S5E07","If It Bleeds, It Leads","H4_red_john","yes","Jane's search for Lorelei (subplot).","no","No Red John."],
+ [31,"S5E09","Black Cherry","H4_red_john","yes","Jane works his list of Red John suspects (subplot).","no","Mentioned, but not central."],
+ [32,"S6E20","Il Tavolo Bianco","H4_red_john","yes","The grand jury is about Jane killing Red John (McAllister).","no",NOQUOTE],
+ [33,"S2E04","Red Menace","H6a_rural","yes","Body found \"in the woods\" in Deerfield.","no","\"The woods\" isn't a setting, so unclear."],
+ [34,"S2E06","Black Gold and Red Blood","H6a_rural","yes","Body found in the woods; feuding families over oil land.","no","\"The woods\" isn't a setting, so unclear."],
+ [35,"S5E07","If It Bleeds, It Leads","H6a_rural","yes","Borderline: the car goes off a cliff at Loma Vista Point.","no","A reporter's story, so a city setting."],
+ [36,"S6E19","Brown Eyed Girls","H6a_rural","yes","Girl dumped on route 16; an abandoned shack used as a way-station.","no","Place not stated, so unclear."],
+ [37,"S7E13","White Orchids","H6a_rural","yes","Lazarus kills the news anchor on a back road in a remote area.","no","Place not stated, so unclear."],
+ [38,"S1E13","Paint It Red","H6b_world","yes","Borderline: the art world: art buyer, forger, collectors, a $50M painting.","no","Not a specialised world."],
+ [39,"S2E04","Red Menace","H6b_world","yes","Borderline: a biker gang (Sinner Saints) as suspects.","no","A motorcycle gang isn't a specialised world with its own jargon."],
+ [40,"S4E10","Fugue In Red","H6b_world","yes","Borderline: the firehouse crew as suspects.","no","Firefighters aren't a specialised world."],
+ [41,"S5E07","If It Bleeds, It Leads","H6b_world","yes","Borderline: a TV news station (anchor, weather girl, producer).","no","Not a specialised world."],
+ [42,"S6E13","Black Helicopters","H6b_world","yes","Borderline: a separatist commune on a farm.","no","Not a specialised world."],
+ [43,"S1E11","Red John's Friends","H7_criminal_past","no","Jared's conviction is for the murder this episode reopens, so it's this case's crime.","yes","\"Jared Renfrew has been convicted... in prison for a year.\""],
+ [44,"S1E15","Scarlett Fever","H7_criminal_past","no","Scarlett dealt pills, but no record is stated.","yes","Lists Scarlett, quoting a line about another woman's calls."],
+ [45,"S2E06","Black Gold and Red Blood","H7_criminal_past","no","Bill is Jane's jail cellmate: not a victim, suspect or family member.","yes","Bill, the cellmate, \"in for raping a man\"."],
+ [46,"S3E20","Redacted","H7_criminal_past","no","Culpepper is Jane's burglar in a side plot, not part of the murder case.","yes","Donny Culpepper, held for court."],
+ [47,"S4E10","Fugue In Red","H7_criminal_past","no","Tom's bank robbery is this case's crime.","yes","\"he killed the guards in the bank robbery\""],
+ [48,"S4E21","Ruby Slippers","H7_criminal_past","no","Gabriel is arrested now; no earlier record stated.","yes","\"Cho arrests Gabriel on suspicion of murder and possession of methamphetamines.\""],
+ [49,"S5E04","Blood Feud","H7_criminal_past","yes","Victim Steve (Rigsby's dad) is called \"a criminal\"; killer Moss is \"a small-time crook\".","no","Listed Steve but said he doesn't qualify."],
+ [50,"S5E06","Cherry Picked","H7_criminal_past","no","Walter (who raped an inmate) is a prison driver in the Lorelei subplot, not in the case.","yes","Walter DeMunn."],
+ [51,"S5E09","Black Cherry","H7_criminal_past","yes","The victim \"was busted for marijuana possession four years ago\".","no","Only his father served a sentence."],
+ [52,"S5E21","Red and Itchy","H7_criminal_past","no","Saynay raped LaRoche's mother years ago; he isn't a victim, suspect or family in this case.","yes","\"Scott Saynay... granted an early release from prison.\""],
+ [53,"S3E14","Blood for Blood","H8_young_girl","yes","Trina, the victim's daughter (hides in a treehouse, juvenile hall); age not stated.","no",NOQUOTE],
+ [54,"S6E19","Brown Eyed Girls","H8_young_girl","no","Daniela is a young woman (answered a modelling ad), not a girl under 12.","yes","Daniela, a trafficking victim."],
+ [55,"S3E14","Blood for Blood","H8b_jane_interacts","yes","Jane talks to Trina in the hospital and wins her trust.","no",NOQUOTE],
+ [56,"S1E15","Scarlett Fever","H9_rival_con","no","Scarlett dealt pills: a crime, not a con.","yes","Scarlett Marquesa."],
+ [57,"S5E04","Blood Feud","H9_rival_con","no","Moss lied to both gangs to start a war: lying to commit a crime.","yes","Moss fooled both gangs."],
+ [58,"S5E06","Cherry Picked","H9_rival_con","yes","Borderline: Sloan staged a fake kidnapping to collect the ransom.","no","No con."],
+ [59,"S6E06","Fire and Brimstone","H9_rival_con","yes","Bret Stiles appears (a cult leader always counts).","no","No con."],
+];
+const KEY = "mentalist-rulings-v1";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+const quiz = document.getElementById("quiz");
+let lastTag = null;
+for (const [row, ep, title, tag, ca, cr, qa, qr] of ITEMS) {
+  if (tag !== lastTag) {
+    const [name, rule] = RULES[tag];
+    quiz.insertAdjacentHTML("beforeend", `<h2>${name}</h2><p class="rule">${rule}</p>`);
+    lastTag = tag;
+  }
+  const card = document.createElement("div");
+  card.className = "card"; card.dataset.row = row;
+  card.innerHTML = `
+    <div class="ep">${ep} ${title}<span>#${row + 1}</span></div>
+    <div class="side"><span class="who c">Claude</span><span><span class="ans">${ca}</span>: ${cr}</span></div>
+    <div class="side"><span class="who q">qwen</span><span><span class="ans">${qa}</span>: ${qr}</span></div>
+    <div class="choices">
+      <label><input type="radio" name="r${row}" value="claude"> Claude</label>
+      <label><input type="radio" name="r${row}" value="qwen"> qwen</label>
+      <label><input type="radio" name="r${row}" value="own"> My answer:</label>
+      <input type="text" placeholder="yes / no / comment">
+    </div>`;
+  quiz.appendChild(card);
+  const text = card.querySelector("input[type=text]");
+  const s = saved[row];
+  if (s) {
+    if (s === "claude" || s === "qwen") card.querySelector(`input[value=${s}]`).checked = true;
+    else { card.querySelector("input[value=own]").checked = true; text.value = s; }
+  }
+  card.addEventListener("input", () => {
+    const pick = card.querySelector("input[type=radio]:checked");
+    if (document.activeElement === text && text.value) card.querySelector("input[value=own]").checked = true;
+    const p = card.querySelector("input[type=radio]:checked");
+    if (!p) delete saved[row];
+    else if (p.value === "own") { if (text.value.trim()) saved[row] = text.value.trim(); else delete saved[row]; }
+    else saved[row] = p.value;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    update();
+  });
+}
+function update() {
+  const n = Object.keys(saved).length;
+  document.getElementById("count").textContent = `${n} / ${ITEMS.length}`;
+  document.getElementById("prog").style.width = `${100 * n / ITEMS.length}%`;
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("done", c.dataset.row in saved));
+}
+function csv() {
+  const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+  return "row,ruling\n" + ITEMS.map(([row]) => `${row},${esc(saved[row] ?? "")}`).join("\n") + "\n";
+}
+function flash(t) { const m = document.getElementById("msg"); m.textContent = t; setTimeout(() => m.textContent = "", 2500); }
+document.getElementById("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv()], {type: "text/csv"}));
+  a.download = "rulings.csv"; a.click();
+  const left = ITEMS.length - Object.keys(saved).length;
+  flash(left ? `saved (${left} still unanswered)` : "saved");
+};
+document.getElementById("copy").onclick = async () => {
+  await navigator.clipboard.writeText(csv()); flash("copied");
+};
+update();
+</script>
+</body>
+</html>
