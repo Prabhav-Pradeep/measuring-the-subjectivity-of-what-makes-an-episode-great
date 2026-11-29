@@ -155,7 +155,7 @@ My rudimentary carbon-based pattern recognition system took two major slaps:
 
 2. **Viewers didn't like the rural procedurals** (-0.57, and the same direction in S3–S4). I liked them for being gritty, mysterious and scary, but those same things can put off comfort watchers. Interesting finding, but lightly held: the rural tag failed the hand-check (it caught only 3 of the 7 rural episodes), so it's a lean, not a result.
 
-The only chit I called that kind of paid off was **H8, the episode has a young girl in it** (You know how this looks, right?) at +0.68. It makes sense, because these kids usually open a window into Jane's emotional state and his grief, and bring depth to the show. But it's not concrete: only 7 episodes, and after the correction it's nowhere near significant.
+The only chit I called that kind of paid off was **H8, the episode has a young girl in it** at +0.68. It makes sense, because these kids usually open a window into Jane's emotional state and his grief, and bring depth to the show. But it's not concrete: only 7 episodes, and after the correction it's nowhere near significant.
 
 **What does predict the ratings? Red John.** This is the most robust result I got, and I tested it from multiple angles:
 EVERY EPISODE RELATED TO RED JOHN IS A CERTIFIED BANGER. Red John episodes rate +1.33 season-SDs above the rest of their season (95% CI +0.70 to +1.96). In plain words, a typical Red John episode beats roughly 9 out of 10 episodes in its season. The same pattern shows up in S3–S4 (+1.00 for H4).
