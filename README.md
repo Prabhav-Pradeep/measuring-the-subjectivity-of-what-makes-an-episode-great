@@ -1,5 +1,21 @@
 # What makes a Mentalist episode great? I tested my own hunches
 
+> **Want a semi-detailed read first?** Check out the [short PDF version](SUMMARY.pdf) (2 pages). This README is the full story.
+
+## Before I begin explaining this silly project, here's why it's relevant
+
+Every streaming platform, studio and ad-tech company is chasing the same question I chased here: **what about a piece of content makes people like it?** The catch is that the answer lives in subjective stuff, like story, characters, tone and setting, while the outcome they're optimising (ratings, watch time, clicks) is a number. So the real work is turning story into data ->
+
+1. **Measure the subjective thing.** Take something fuzzy ("this episode has a rival con artist") and turn it into a tag you can defend, for every single piece of content. Netflix famously paid people to hand-tag its whole catalogue into thousands of micro-genres. Today an LLM can read the text and do it in hours, and that's what I did here: a local LLM read 151 recaps and pulled out yes/no facts, each backed by a quote.
+2. **Check the measurement.** An LLM that tags confidently but wrongly is worse than useless. So I checked the tags against a second rater on 30 episodes, ruled on every disagreement, and threw out the tags that failed. This is the step most "we used AI to analyse X" projects skip.
+3. **Don't fool yourself with the result.** If you test a million hypotheses you WILL find patterns, and most of them will be noise. So I wrote my hunches down before seeing a single rating, tested them on seasons they didn't come from, corrected for testing many at once, and worked out how big an effect my data could even detect.
+
+Why this matters for NLP: steps 1 and 2 are applied NLP in its most useful form. They're information extraction, LLM-as-annotator, and grounding every answer in the source text so the model can't just make things up. The same pipeline works on scripts, reviews, ad copy, support tickets or anything else where the signal is buried in text.
+
+And the output isn't just "the model says so". It's actual subject knowledge you can act on: in this show, **the central villain arc carries the ratings**, and the episodes I *remembered* as great (rival cons) weren't the ones people *rated* as great. That gap between "memorable" and "rated highly" is exactly what a writers' room or a content team would want to know.
+
+It's a small step: one show, 151 episodes. But it's the same discipline at toy scale.
+
 **TL;DR**
 - **Question:** do my binge-watching hunches about what makes a great episode predict IMDb ratings?
 - **Method:** I preregistered 9 hunches. A local LLM tagged all 151 fan-wiki recaps, and I checked the tags by hand on 30 episodes. A regression then predicted within-season ratings, tested on 103 episodes from seasons I didn't form the hunches on.
@@ -196,7 +212,7 @@ analysis/            the regression, power, co-occurrence, the chart
 | 3. Answers → tags | `tagging/` → `data/` | `derive_tags.py` → `data/tags.csv` (one row per episode, 0/1 tags; drops any "yes" whose quote isn't in the recap) |
 | 4. Hand-check | `handcheck/` | `make_handcheck.py` → `handcheck.csv`, `handcheck_recaps.md`; `handcheck_claude.csv` (blind second rater); `compare_handcheck.py` → `disagreements.csv`; `rulings_quiz.html` → `rulings.csv` (my rulings); `apply_rulings.py` → `handcheck_final.csv` |
 | 5. Analysis | `analysis/` | `analyze.py` → `results.csv` (test set) and `results_s34.csv` (run with `python analysis/analyze.py s34`); `results_v1_tagger_fbi_era.csv` is the version before Amendment 5 |
-| 6. Extras | `analysis/` | `power.py` (minimum detectable effects), `cooccurrence.py` (which tags appear together), `make_chart.py` → `chart.png` |
+| 6. Extras | `analysis/` | `power.py` (minimum detectable effects), `cooccurrence.py` (which tags appear together), `make_chart.py` → `chart.png`; `make_summary_pdf.py` → `SUMMARY.pdf` (the short version) |
 
 Every script finds its files from its own location, so you can run it from anywhere, e.g. `python analysis/analyze.py`.
 
