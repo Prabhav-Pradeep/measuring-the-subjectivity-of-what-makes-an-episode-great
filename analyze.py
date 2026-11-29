@@ -51,6 +51,10 @@ print("z-scores: mean 0 and SD 1 within every season (checked)")
 df["world_first"] = (df["H6b"] == "world_first").astype(int)
 df["world_repeat"] = (df["H6b"] == "world_repeat").astype(int)
 df["log_words"] = np.log(df["recap_words"])
+# Exploratory control: season premieres and finales (Red John episodes cluster there)
+df["premiere"] = (df["episode"] == 1).astype(int)
+df["finale"] = (df["episode"] == df.groupby("season")["episode"].transform("max")).astype(int)
+df["premiere_finale"] = df["premiere"] + df["finale"]
 
 test = df[df["season"].isin(SEASONS)]
 assert len(test) == (48 if IN_SAMPLE else 103)
@@ -143,3 +147,11 @@ if not IN_SAMPLE:
     print(f"Test episodes: {len(test)}   tagged Red John: {test['red_john'].sum()}")
     print(f"Red John effect: {effect_rj:+.2f}  [{lower_rj:+.2f}, {upper_rj:+.2f}]   p (1-sided) = {p1_rj:.3f}")
     
+    section("EXPLORATORY: Red John, controlling for premiere/finale, test set")
+    model_pf = smf.ols(formula_rj + " + premiere_finale", data=test).fit(cov_type="HC3")
+    ci_pf = model_pf.conf_int()
+    for name in ["red_john", "premiere_finale"]:
+        e, p2 = model_pf.params[name], model_pf.pvalues[name]
+        p1 = p2 / 2 if e > 0 else 1 - p2 / 2
+        print(f"{name:16s} n={int(test[name].sum()):3d}   effect {e:+.2f}  "
+              f"[{ci_pf.loc[name, 0]:+.2f}, {ci_pf.loc[name, 1]:+.2f}]   p (1-sided) = {p1:.3f}")
