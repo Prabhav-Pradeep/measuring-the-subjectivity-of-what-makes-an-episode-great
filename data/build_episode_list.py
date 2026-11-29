@@ -1,6 +1,10 @@
+from pathlib import Path
+
 import pandas as pd
 
-IMDB = "../GAN_idea_for_script_writing/tv-script-critic/data/raw/imdb"
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
+
+IMDB = ROOT.parent / "GAN_idea_for_script_writing/tv-script-critic/data/raw/imdb"
 SHOW_ID = "tt1196946"
 
 episodes = pd.read_csv(f"{IMDB}/title.episode.tsv.gz", sep="\t", na_values="\\N")
@@ -22,6 +26,6 @@ result["episodeNumber"] = result["episodeNumber"].astype(int)
 result = result.sort_values(["seasonNumber", "episodeNumber"])
 result = result[["tconst","seasonNumber","episodeNumber","primaryTitle"]]
 
-result.to_csv("episodes.csv", index = False)
+result.to_csv(ROOT / "data" / "episodes.csv", index = False)
 
 print(result["seasonNumber"].value_counts().sort_index())

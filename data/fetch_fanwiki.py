@@ -20,6 +20,9 @@ import time
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
 
 API = "https://thementalist.fandom.com/api.php"
 HEADERS = {"User-Agent": "episode-summary-research-script/0.1"}
@@ -95,7 +98,7 @@ def find_episode(row):
 
 
 def main():
-    episodes = pd.read_csv("summaries.csv")[["tconst", "season", "episode", "imdb_title", "wiki_title"]]
+    episodes = pd.read_csv(ROOT / "data" / "summaries.csv")[["tconst", "season", "episode", "imdb_title", "wiki_title"]]
     out = []
     for _, row in episodes.iterrows():
         page = find_episode(row)
@@ -121,7 +124,7 @@ def main():
     print("\nstatus counts:\n", df["status"].value_counts().to_string())
     print("\nrecap words by season (median):\n", df.groupby("season")["recap_words"].median().to_string())
     print("\nrecap words: ", df["recap_words"].describe()[["min", "50%", "max"]].to_dict())
-    df.to_csv("fanwiki.csv", index=False)
+    df.to_csv(ROOT / "data" / "fanwiki.csv", index=False)
     print("wrote fanwiki.csv")
 
 

@@ -16,6 +16,9 @@ import time
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
 
 API = "https://en.wikipedia.org/w/api.php"
 HEADERS = {"User-Agent": "episode-summary-research-script/0.1"}
@@ -57,7 +60,7 @@ def normalise(title):
 
 
 def main():
-    episodes = pd.read_csv("episodes.csv")
+    episodes = pd.read_csv(ROOT / "data" / "episodes.csv")
     wiki = []
     for season in sorted(episodes["seasonNumber"].unique()):
         rows, url = fetch_season(season)
@@ -83,7 +86,7 @@ def main():
     print(out.loc[~out["title_match"], ["season", "episode", "imdb_title", "wiki_title"]].to_string(index=False))
     print(f"\nsummary length (words): {out['words'].describe()[['min', '50%', 'max']].to_dict()}")
 
-    out.to_csv("summaries.csv", index=False)
+    out.to_csv(ROOT / "data" / "summaries.csv", index=False)
     print("wrote summaries.csv")
 
 

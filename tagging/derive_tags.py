@@ -17,9 +17,13 @@ import math
 import re
 from collections import Counter
 
+from pathlib import Path
+
 import pandas as pd
 
-RAW = "tags_raw_qwen2.5-14b_prompt-9f0d0e59.jsonl"
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
+
+RAW = ROOT / "tagging" / "tags_raw_qwen2.5-14b_prompt-9f0d0e59.jsonl"
 MAIN = {"Jane", "Lisbon", "Cho", "Rigsby", "Van Pelt", "Abbott", "Fischer", "Wylie"}
 NOTHING = {"", "none", "null", "no", "n/a", "na", "unknown"}
 
@@ -42,7 +46,7 @@ def is_yes(value):
 
 
 def main():
-    eps = pd.read_csv("fanwiki.csv")
+    eps = pd.read_csv(ROOT / "data" / "fanwiki.csv")
     eps["text"] = (eps["recap"].fillna("") + " " + eps["resolution"].fillna("")).str.strip()
     eps = eps.sort_values(["season", "episode"]).reset_index(drop=True)
     raw = {}
@@ -152,7 +156,7 @@ def main():
         row["H9b"] = int(row["H9"] and not any(words(n) & others for n in con_names[i]))
 
     out = pd.DataFrame(rows)
-    out.to_csv("tags.csv", index=False)
+    out.to_csv(ROOT / "data" / "tags.csv", index=False)
 
     print(f"wrote tags.csv ({len(out)} episodes)\n")
     print("quote check: 'yes' answers that failed and were set to 'no'")

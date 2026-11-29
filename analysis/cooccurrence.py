@@ -7,7 +7,11 @@ regression can't be told apart, and the write-up has to say so.
 """
 from itertools import combinations
 
+from pathlib import Path
+
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
 pd.set_option("display.width", 200)
 TAGS = ["H1", "H2", "H3", "H4", "red_john", "H6a", "world_first", "H7", "H8", "H9"]
 STRONG = 0.5   # flag pairs whose correlation is above this
@@ -18,7 +22,7 @@ def section(title):
 
 
 # TODO 1: read tags.csv into df
-df = pd.read_csv("tags.csv")
+df = pd.read_csv(ROOT / "data" / "tags.csv")
 
 # TODO 2: make the world_first column (1 if H6b == "world_first", else 0), as in analyze.py
 df["world_first"] = (df["H6b"]=="world_first").astype(int)

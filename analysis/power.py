@@ -15,8 +15,11 @@ import numpy as np
 import pandas as pd
 import patsy
 from scipy.stats import norm
+from pathlib import Path
 
-df = pd.read_csv("tags.csv")
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
+
+df = pd.read_csv(ROOT / "data" / "tags.csv")
 df["world_first"] = (df["H6b"] == "world_first").astype(int)
 df["world_repeat"] = (df["H6b"] == "world_repeat").astype(int)
 df["log_words"] = np.log(df["recap_words"])

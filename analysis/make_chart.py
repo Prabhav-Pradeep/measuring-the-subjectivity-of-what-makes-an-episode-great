@@ -7,6 +7,9 @@ rows are copied from analyze.py's printed output, since it doesn't save them to 
 """
 import matplotlib.pyplot as plt
 import pandas as pd
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
 
 LABELS = {"H9": "H9 rival con (primary)", "H1": "H1 domestic murder", "H2": "H2 personal life",
           "H3": "H3 FBI involved", "H4": "H4 returning / Red John", "H6a": "H6a rural",
@@ -20,7 +23,7 @@ EXPLORATORY = [   # (label, n, effect, ci_low, ci_high), from analyze.py's EXPLO
 BLUE, ORANGE = "#257de0", "#f47230"   # validated pair (dataviz palette slots 1 and 2)
 INK, INK2, GRID = "#191919", "#666666", "#e5e5e5"
 
-res = pd.read_csv("results.csv")
+res = pd.read_csv(ROOT / "analysis" / "results.csv")
 rows = [(LABELS[r.hypothesis], r.n_tagged, r.coef, r.ci_low, r.ci_high,
          "unreliable" if r.hypothesis in UNRELIABLE else "reliable") for r in res.itertuples()]
 rows += [(lab, n, e, lo, hi, "exploratory") for lab, n, e, lo, hi in EXPLORATORY]
@@ -72,5 +75,5 @@ ax.text(0, 1.035, "Test set: seasons 1, 2, 5, 6, 7 (103 episodes). Effect vs. th
         transform=ax.transAxes, fontsize=8.5, color=INK2)
 
 fig.tight_layout()
-fig.savefig("chart.png", facecolor="white", bbox_inches="tight")
+fig.savefig(ROOT / "analysis" / "chart.png", facecolor="white", bbox_inches="tight")
 print("Saved -> chart.png")

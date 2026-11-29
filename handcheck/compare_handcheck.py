@@ -12,6 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
+HC = ROOT / "handcheck"
+
 REFERENCE = sys.argv[1] if len(sys.argv) > 1 else "handcheck_claude.csv"
 
 # sheet column -> how to read the same thing from tags.csv
@@ -52,10 +55,10 @@ def norm(value, column):
 
 
 def main():
-    ref = pd.read_csv(REFERENCE)
-    tags = pd.read_csv("tags.csv").fillna("")
+    ref = pd.read_csv(HC / Path(REFERENCE).name)
+    tags = pd.read_csv(ROOT / "data" / "tags.csv").fillna("")
     raw = {}
-    for line in open("tags_raw_qwen2.5-14b_prompt-9f0d0e59.jsonl", encoding="utf-8"):
+    for line in open(ROOT / "tagging" / "tags_raw_qwen2.5-14b_prompt-9f0d0e59.jsonl", encoding="utf-8"):
         r = json.loads(line)
         raw[(r["tconst"])] = r["tags"]
     # the combined tags the regression uses: H1 = motive OR suburban; H4 = returning OR Red John
@@ -104,10 +107,10 @@ def main():
                         "right": "" if right is None else f"{right:.0%}",
                         "unreliable": "UNRELIABLE" if unreliable else ""})
 
-    out = "disagreements.csv" if REFERENCE == "handcheck_claude.csv" else "disagreements_after_rulings.csv"
-    if out == "disagreements.csv" and Path(out).exists() and (pd.read_csv(out, dtype=str)["ruling"].fillna("") != "").any():
+    out = "disagreements.csv" if Path(REFERENCE).name == "handcheck_claude.csv" else "disagreements_after_rulings.csv"
+    if out == "disagreements.csv" and (HC / out).exists() and (pd.read_csv(HC / out, dtype=str)["ruling"].fillna("") != "").any():
         raise SystemExit("disagreements.csv already holds rulings; not overwriting it")
-    pd.DataFrame(disagreements).to_csv(out, index=False)
+    pd.DataFrame(disagreements).to_csv(HC / out, index=False)
     print(f"reference: {REFERENCE}\n")
     print(pd.DataFrame(summary).to_string(index=False))
     print(f"\n{len(disagreements)} disagreeing cells -> {out}")

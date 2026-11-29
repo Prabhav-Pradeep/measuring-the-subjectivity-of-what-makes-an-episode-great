@@ -14,16 +14,19 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
+HC = ROOT / "handcheck"
+
 
 def main():
-    labels = pd.read_csv("handcheck_claude.csv")
-    rulings = pd.read_csv("disagreements.csv", dtype=str).fillna("")
+    labels = pd.read_csv(HC / "handcheck_claude.csv")
+    rulings = pd.read_csv(HC / "disagreements.csv", dtype=str).fillna("")
     # rulings.csv comes from rulings_quiz.html: one row per disagreements.csv row, in order.
-    if Path("rulings.csv").exists():
-        quiz = pd.read_csv("rulings.csv", dtype=str).fillna("")
+    if (HC / "rulings.csv").exists():
+        quiz = pd.read_csv(HC / "rulings.csv", dtype=str).fillna("")
         assert len(quiz) == len(rulings) and list(quiz["row"].astype(int)) == list(range(len(rulings)))
         rulings["ruling"] = quiz["ruling"]
-        rulings.to_csv("disagreements.csv", index=False)
+        rulings.to_csv(HC / "disagreements.csv", index=False)
     missing = rulings[rulings["ruling"].str.strip() == ""]
     if len(missing):
         raise SystemExit(f"{len(missing)} rows of disagreements.csv have no ruling yet")
@@ -43,7 +46,7 @@ def main():
         else:
             labels.loc[row, r["tag"]] = value
 
-    labels.to_csv("handcheck_final.csv", index=False)
+    labels.to_csv(HC / "handcheck_final.csv", index=False)
     print(f"applied {len(rulings)} rulings -> handcheck_final.csv")
 
 

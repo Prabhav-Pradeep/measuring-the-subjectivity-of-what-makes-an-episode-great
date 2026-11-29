@@ -4,6 +4,9 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
 
 FAKE = False   # True = random ratings, for testing the code without seeing real results
 # Which seasons to analyse:  python analyze.py        -> test set (confirmatory)
@@ -18,13 +21,13 @@ def section(title):
 
 
 # ---------------------------------------------------------------- 1. tags + ratings
-df = pd.read_csv("tags.csv")
+df = pd.read_csv(ROOT / "data" / "tags.csv")
 if FAKE:
     rng = np.random.default_rng(0)
     df["rating"] = rng.normal(loc=8.0, scale=0.4, size=df.shape[0])
 else:
     ratings = pd.read_csv(
-        "../GAN_idea_for_script_writing/tv-script-critic/data/raw/imdb/title.ratings.tsv.gz",
+        ROOT.parent / "GAN_idea_for_script_writing/tv-script-critic/data/raw/imdb/title.ratings.tsv.gz",
         sep="\t",          # IMDb files are tab-separated, not comma-separated
         na_values="\\N",   # IMDb writes missing values as \N
     )
@@ -125,7 +128,7 @@ for _, r in results.iterrows():
 print("\nH1 predicts LOWER ratings; all others predict HIGHER. H5 (Cho) not tested (Amendment 6).")
 
 out = ("results_fake" if FAKE else "results") + ("_s34" if IN_SAMPLE else "") + ".csv"
-results.round(4).to_csv(out, index=False)
+results.round(4).to_csv(ROOT / "analysis" / out, index=False)
 print(f"\nSaved -> {out}")
 
 if not IN_SAMPLE:

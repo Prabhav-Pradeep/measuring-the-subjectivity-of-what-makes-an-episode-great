@@ -31,7 +31,9 @@ import requests
 
 OLLAMA = "http://localhost:11434"
 DEFAULT_MODEL = "qwen2.5:14b"
-PROMPT = Path("tagging_prompt.md").read_text(encoding="utf-8")
+HERE = Path(__file__).resolve().parent
+FANWIKI = HERE / "fanwiki.csv" if (HERE / "fanwiki.csv").exists() else HERE.parent / "data" / "fanwiki.csv"
+PROMPT = (HERE / "tagging_prompt.md").read_text(encoding="utf-8")
 # Short fingerprint of the prompt text. It goes into the output file name, so answers from
 # different prompt versions can never end up mixed in one file.
 PROMPT_ID = hashlib.sha1(PROMPT.encode("utf-8")).hexdigest()[:8]
@@ -143,10 +145,10 @@ def main():
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model name")
     args = parser.parse_args()
     model_name = args.model.replace(":", "-").replace("/", "-")
-    out = Path(f"tags_raw_{model_name}_prompt-{PROMPT_ID}.jsonl")
+    out = HERE / (f"tags_raw_{model_name}_prompt-{PROMPT_ID}.jsonl")
     print(f"prompt {PROMPT_ID} -> {out}", flush=True)
 
-    eps = pd.read_csv("fanwiki.csv")
+    eps = pd.read_csv(FANWIKI)
     eps["text"] = (eps["recap"].fillna("") + " " + eps["resolution"].fillna("")).str.strip()
     if args.episodes:
         wanted = []

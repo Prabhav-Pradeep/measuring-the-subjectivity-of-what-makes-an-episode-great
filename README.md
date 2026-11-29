@@ -5,7 +5,7 @@
 - **Method:** I preregistered 9 hunches. A local LLM tagged all 151 fan-wiki recaps, and I checked the tags by hand on 30 episodes. A regression then predicted within-season ratings, tested on 103 episodes from seasons I didn't form the hunches on.
 - **Result:** my favourite hunch (rival con episodes) did nothing. The one thing that clearly moves ratings is Red John: about +1 season-SD, even after controlling for premieres and finales.
 
-![Each hunch's effect on rating with its 95% confidence interval. Only Red John sits clearly above zero.](chart.png)
+![Each hunch's effect on rating with its 95% confidence interval. Only Red John sits clearly above zero.](analysis/chart.png)
 
 Recently, I have been blowing off a lot of work by binging "The Mentalist", but work always catches up, so I thought, hey, maybe I can combine both. So this is my reply to my mother, who says "Questions won't come from the TV show you watch".
 
@@ -181,19 +181,29 @@ Those are my 2 cents. One caveat: I spotted this after the fact, while looking a
 
 Start with [PREREGISTRATION.md](PREREGISTRATION.md): the hunches and rules, written before any ratings were seen, with dated amendments.
 
-| Step | Files |
-|---|---|
-| 1. Episode list and recaps | `build_episode_list.py` → `episodes.csv`; `fetch_fanwiki.py` → `fanwiki.csv`; `fetch_summaries.py` → `summaries.csv` (Wikipedia, used early on) |
-| 2. LLM tagging | `tagging_prompt.md` (the frozen v5 prompt), `tag_episodes.py`, `kaggle_tagging.ipynb` → `tags_raw_qwen2.5-14b_prompt-9f0d0e59.jsonl` (the full run). Earlier prompt versions' pilot runs are in `pilot_runs/`, and my answers for the pilot episodes are in `pilot_answer_key.md`. |
-| 3. Answers → tags | `derive_tags.py` → `tags.csv` (one row per episode, 0/1 tags; drops any "yes" whose quote isn't in the recap) |
-| 4. Hand-check | `make_handcheck.py` → `handcheck.csv`, `handcheck_recaps.md`; `handcheck_claude.csv` (blind second rater); `compare_handcheck.py` → `disagreements.csv`; `rulings_quiz.html` → `rulings.csv` (my rulings); `apply_rulings.py` → `handcheck_final.csv` |
-| 5. Analysis | `analyze.py` → `results.csv` (test set) and `results_s34.csv` (run with `python analyze.py s34`); `results_v1_tagger_fbi_era.csv` is the version before Amendment 5 |
-| 6. Extras | `power.py` (minimum detectable effects), `cooccurrence.py` (which tags appear together), `make_chart.py` → `chart.png` |
+```
+PREREGISTRATION.md   the hunches and rules, before any ratings
+data/                episode list, recaps, and the final tags (tags.csv)
+tagging/             the LLM prompt, the tagging run, answers -> tags
+handcheck/           checking the tags by hand on 30 episodes
+analysis/            the regression, power, co-occurrence, the chart
+```
 
-IMDb ratings aren't included. `analyze.py` reads IMDb's `title.ratings.tsv.gz`, which you can download from [IMDb's datasets page](https://developer.imdb.com/non-commercial-datasets/). Change the ratings path in `analyze.py` (step 1) to where you saved it.
+| Step | Folder | Files |
+|---|---|---|
+| 1. Episode list and recaps | `data/` | `build_episode_list.py` → `episodes.csv`; `fetch_fanwiki.py` → `fanwiki.csv`; `fetch_summaries.py` → `summaries.csv` (Wikipedia, used early on) |
+| 2. LLM tagging | `tagging/` | `tagging_prompt.md` (the frozen v5 prompt), `tag_episodes.py`, `kaggle_tagging.ipynb` → `tags_raw_qwen2.5-14b_prompt-9f0d0e59.jsonl` (the full run). Earlier prompt versions' pilot runs are in `pilot_runs/`, and my answers for the pilot episodes are in `pilot_answer_key.md`. |
+| 3. Answers → tags | `tagging/` → `data/` | `derive_tags.py` → `data/tags.csv` (one row per episode, 0/1 tags; drops any "yes" whose quote isn't in the recap) |
+| 4. Hand-check | `handcheck/` | `make_handcheck.py` → `handcheck.csv`, `handcheck_recaps.md`; `handcheck_claude.csv` (blind second rater); `compare_handcheck.py` → `disagreements.csv`; `rulings_quiz.html` → `rulings.csv` (my rulings); `apply_rulings.py` → `handcheck_final.csv` |
+| 5. Analysis | `analysis/` | `analyze.py` → `results.csv` (test set) and `results_s34.csv` (run with `python analysis/analyze.py s34`); `results_v1_tagger_fbi_era.csv` is the version before Amendment 5 |
+| 6. Extras | `analysis/` | `power.py` (minimum detectable effects), `cooccurrence.py` (which tags appear together), `make_chart.py` → `chart.png` |
+
+Every script finds its files from its own location, so you can run it from anywhere, e.g. `python analysis/analyze.py`.
+
+IMDb ratings aren't included. `analysis/analyze.py` reads IMDb's `title.ratings.tsv.gz`, which you can download from [IMDb's datasets page](https://developer.imdb.com/non-commercial-datasets/). Change the ratings path in `analyze.py` (step 1) to where you saved it.
 
 ## Credits and how this was made
 
-- **Episode recaps:** [The Mentalist Wiki](https://thementalist.fandom.com) (fan-wiki), CC BY-SA. Episode summaries used early on: Wikipedia, CC BY-SA. The files containing their text (`fanwiki.csv`, `summaries.csv`, `handcheck_recaps.md`) stay under CC BY-SA.
+- **Episode recaps:** [The Mentalist Wiki](https://thementalist.fandom.com) (fan-wiki), CC BY-SA. Episode summaries used early on: Wikipedia, CC BY-SA. The files containing their text (`data/fanwiki.csv`, `data/summaries.csv`, `handcheck/handcheck_recaps.md`) stay under CC BY-SA.
 - **Ratings and the episode list:** IMDb non-commercial datasets.
 - **AI help:** I came up with the hunches, the rules for each tag, the rulings on every disagreement and the interpretations, and I wrote the analysis code with guidance and review. Claude (an AI assistant) helped turn my hunches into precise definitions, wrote the scrapers and the tagging prompt, wrote parts of the code, and did the blind second tagging for the hand-check. Qwen 2.5 14B did the tagging itself.

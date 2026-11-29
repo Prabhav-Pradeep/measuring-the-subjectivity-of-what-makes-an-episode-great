@@ -14,7 +14,12 @@ Rules (preregistration section 6, Amendment 3 item 4e):
 """
 import random
 
+from pathlib import Path
+
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]   # repo root (scripts live one folder down)
+HC = ROOT / "handcheck"
 
 SEED = 2026
 N = 30
@@ -40,7 +45,7 @@ TAG_COLUMNS = {
 
 
 def main():
-    eps = pd.read_csv("fanwiki.csv")
+    eps = pd.read_csv(ROOT / "data" / "fanwiki.csv")
 
     # Rebuild the pilot sets exactly as tag_episodes.py draws them.
     source = eps[eps["season"].isin([3, 4])]
@@ -68,9 +73,9 @@ def main():
     for col in TAG_COLUMNS:
         sheet[col] = ""
     sheet["notes"] = ""
-    sheet.to_csv("handcheck.csv", index=False)
+    sheet.to_csv(HC / "handcheck.csv", index=False)
 
-    with open("handcheck_recaps.md", "w", encoding="utf-8") as f:
+    with open(HC / "handcheck_recaps.md", "w", encoding="utf-8") as f:
         f.write("# Hand-check recaps\n\nWhat each column means:\n\n")
         for col, meaning in TAG_COLUMNS.items():
             f.write(f"- `{col}`: {meaning}\n")
