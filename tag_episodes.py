@@ -2,6 +2,7 @@
 
     python tag_episodes.py --pilot practice   # the 5 season 3-4 episodes the prompt was tuned on
     python tag_episodes.py --pilot check      # 5 other season 3-4 episodes, to judge fresh
+    python tag_episodes.py --episodes S4E03   # hand-picked season 3-4 episodes (targeted checks)
     python tag_episodes.py                    # all 151 episodes
     python tag_episodes.py --model llama3.2   # a different Ollama model (default qwen2.5:14b)
 
@@ -21,6 +22,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import time
 from pathlib import Path
 
@@ -37,9 +39,10 @@ PROMPT_ID = hashlib.sha1(PROMPT.encode("utf-8")).hexdigest()[:8]
 # Prompt development uses season 3-4 episodes only (the source set, never the test set):
 #   practice: the 5 episodes prompt v1 was tuned on (the first pilot)
 #   check:    5 more, used to judge prompt v2 (and then to tune v3, so no longer fresh)
-#   check2:   5 more, never used for tuning, to judge prompt v3 fresh
+#   check2:   5 more, used to judge prompt v3 (and then to tune v4)
+#   check3:   5 more, never used for tuning, to judge prompt v4 fresh
 # Each set is drawn from the season 3-4 episodes not already in an earlier set.
-PILOT_SETS = {"practice": 7, "check": 8, "check2": 9}
+PILOT_SETS = {"practice": 7, "check": 8, "check2": 9, "check3": 10}
 
 # Ollama's default context window is short and it silently drops whatever doesn't fit.
 # The longest recap is ~5,000 tokens and the prompt ~1,300, so leave plenty of room.
@@ -52,13 +55,17 @@ OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": NUM_CTX, "num_predict": NUM_
 YES_NO = {"type": "string", "enum": ["yes", "no"]}
 
 
+MAIN_CHARACTERS = ["Jane", "Lisbon", "Cho", "Rigsby", "Van Pelt", "Abbott", "Fischer", "Wylie"]
+FIELD_SCHEMAS = {"whose": {"type": "string", "enum": MAIN_CHARACTERS + ["none"]}}
+
+
 def answer(extra=None, answer_schema=YES_NO):
     """Schema for {"quote", "reason", extra fields..., "answer"}.
     The order matters: the model writes fields in this order, so it copies the evidence and
     states a reason BEFORE committing to an answer (a small model answers better that way)."""
     props = {"quote": {"type": "string"}, "reason": {"type": "string"}}
     for field in extra or []:
-        props[field] = {"type": "string"}
+        props[field] = FIELD_SCHEMAS.get(field, {"type": "string"})
     props["answer"] = answer_schema
     return {"type": "object", "properties": props, "required": list(props)}
 
@@ -81,7 +88,9 @@ SCHEMA = {
     "properties": {
         "motive_domestic": answer(),
         "suburban_family": answer(),
-        "personal_life": answer(["who", "relation"]),
+        # "whose" must be one of the main characters (or "none"): prompt v3 counted the relatives
+        # of non-main characters (e.g. Hightower's cousin) and main characters themselves.
+        "personal_life": answer(["who", "whose", "relation"]),
         "fbi_era": answer(),
         "fbi_involved": answer(),
         "returning": answer(["what"]),
@@ -129,6 +138,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pilot", choices=list(PILOT_SETS),
                         help="tag only one 5-episode season 3-4 pilot set")
+    parser.add_argument("--episodes", nargs="+", metavar="SxxEyy",
+                        help="tag hand-picked season 3-4 episodes, e.g. --episodes S4E03 S3E07")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model name")
     args = parser.parse_args()
     model_name = args.model.replace(":", "-").replace("/", "-")
@@ -137,7 +148,20 @@ def main():
 
     eps = pd.read_csv("fanwiki.csv")
     eps["text"] = (eps["recap"].fillna("") + " " + eps["resolution"].fillna("")).str.strip()
-    if args.pilot:
+    if args.episodes:
+        wanted = []
+        for code in args.episodes:
+            m = re.fullmatch(r"S(\d+)E(\d+)", code.upper())
+            if not m:
+                raise SystemExit(f"{code}: write episodes like S4E03")
+            season, number = int(m.group(1)), int(m.group(2))
+            # Prompt development may only look at the source set; test-set tags come from the
+            # final prompt in one full run, never from hand-picked checks.
+            if season not in (3, 4):
+                raise SystemExit(f"{code}: only season 3-4 episodes can be hand-picked (S1,2,5,6,7 are the test set)")
+            wanted.append((season, number))
+        eps = eps[[(s, e) in wanted for s, e in zip(eps["season"], eps["episode"])]]
+    elif args.pilot:
         source = eps[eps["season"].isin([3, 4])]
         used = []
         for name, seed in PILOT_SETS.items():       # sets are drawn in order, without overlap

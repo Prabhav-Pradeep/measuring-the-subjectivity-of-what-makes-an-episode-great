@@ -335,6 +335,26 @@ Because the check set was then used to write v3, it is no longer a fair test. Pr
 on a **second check set** (`--pilot check2`: S4E15, S4E09, S3E24, S3E12, S3E16), never used for
 tuning.
 
+**4c. Prompt v4, after check2.** Prompt v3 got the rival con right in every episode where Prabhav
+had a firm answer (including the hand-picked S4E03, Nate Glass), but H2 still counted people tied
+to non-main characters (Hightower's cousin and ex) and a main character herself (Van Pelt), and
+H7 counted a homeless man with no record. Prompt v4:
+- `personal_life` names `whose` personal life it is, chosen from a fixed list of the 8 main
+  characters or "none"; H2 = answer "yes" AND `whose` is a main character;
+- "being poor, homeless or an addict is not a criminal past";
+- rule calls made from the pilot, written into the prompt: salting a mine with planted gold is a
+  rival con (Red Gold, Wes Attwood); living under a false identity to **hide** from a past crime is
+  not a con, while using one to swindle people is (Blood and Sand, Gardner/Eddie Fish = not a
+  con); a professional matchmaking agency is a specialised world (War of the Roses).
+- Judged on a fresh **check3** set (S3E03, S4E19, S4E22, S3E01, S3E22), never used for tuning.
+
+**4d. How quotes are checked (refines Amendment 2, item 4).** The fan-wiki text was scraped with
+extra spaces around links (e.g. "Erica Flynn , a murderer"), so word-for-word matching rejected
+correct quotes. Quotes are compared after removing all punctuation and spacing, and a quote is
+accepted if at least 90% of it (by characters) appears as one unbroken run in the recap. This
+allows small rewordings ("he's" for "he is") but not invented sentences. A "yes" whose quote fails
+is set to "no", and the count is reported per tag.
+
 **4b. H7 widened: "ex-con" becomes "criminal past".** H7 = the victim, an active suspect or the
 victim's family has a criminal past from before the case: prison time, prior convictions, a rap
 sheet or a criminal record. Being arrested for the episode's own crime does not count.

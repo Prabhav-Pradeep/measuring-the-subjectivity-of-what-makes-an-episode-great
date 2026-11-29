@@ -36,7 +36,11 @@ and answer factual questions about it.
 
 **Q2. Personal life.** `personal_life`: does someone from a main character's **personal life**
 appear: their family, a friend from outside work, an ex, or a love interest, whom they knew
-**before** this case? Count visions or hallucinations of a main character's family (e.g. Jane
+**before** this case? First name the person (`who`), then `whose`: **which main character** they
+belong to, chosen from the main-character list (Jane, Lisbon, Cho, Rigsby, Van Pelt, Abbott,
+Fischer, Wylie), or "none" if they belong to someone else (e.g. Hightower, Minelli, a suspect).
+The person in `who` can never be a main character themselves. Answer "yes" only if `whose` is a
+main character. Count visions or hallucinations of a main character's family (e.g. Jane
 seeing his dead daughter). Do **not** count: the main characters themselves; colleagues and bosses
 (see above); criminals or adversaries the team met before (e.g. Red John, serial killers, cult
 leaders); people the team meets during this case; and people from the personal life of someone who
@@ -62,14 +66,15 @@ the place**. Pick one:
 **Q6. Specialised world.** `world`: do the suspects form a group from one **specialised world** with
 its own roles and jargon that an ordinary viewer wouldn't know from everyday life? Examples that
 count: an orchestra, a boxing gym, a circus, a rodeo, a magic act, a professional Santa
-association. Examples that don't count: an ordinary office, a law firm, a family business, a
+association, a professional matchmaking agency with its own methods. Examples that don't count: an ordinary office, a law firm, a family business, a
 family, a hospital or clinic, a prison, the police or CBI. If yes, name the world in 1–3 lowercase
 words (e.g. "orchestra", "boxing"); if no, answer "none".
 
 **Q7. Criminal past.** `ex_cons`: list each character who is the victim, an active suspect, or a
 member of the victim's family **and** is stated to have a **criminal past**: past prison time,
 prior convictions, a rap sheet or a criminal record. Being arrested for **this** episode's crime
-does not count, and neither does being suspected, violent, or tempted toward crime.
+does not count, and neither does being suspected, violent, or tempted toward crime. Being poor,
+homeless or an addict is not a criminal past.
 For each candidate, give their name, the quote, a reason, their role (`victim`, `suspect` or
 `family`), and finally `qualifies`: "yes" only if the quote shows a criminal past from **before**
 this case, otherwise "no".
@@ -82,14 +87,16 @@ Also give `jane_interacts`: does Jane directly interact with her?
 
 **Q9. Rival con.** `cons`: list every character who **deceives people as a practice or profession**
 and plays a real part: someone faking psychic or supernatural powers, a cult leader, someone
-selling fake cures or treatments, or a grifter or con artist. The quote must show the deception.
+selling fake cures or treatments, a fake scheme (e.g. salting a mine with planted gold), or a
+grifter or con artist. The quote must show the deception.
 Do **not** count:
 - **Patrick Jane himself.** Jane tricks, cons and reads people in almost every episode; that is
   never a rival con. The rival must be someone else running their **own** con.
 - someone who is merely charismatic, rich or has followers; journalists or TV hosts; followers of
   a killer;
 - a killer or suspect who lies, hides evidence or covers up a crime: lying about a crime is not
-  running a con;
+  running a con. Living under a false identity to hide from a past crime is also not a con
+  (a false identity used to swindle people is);
 - someone who is violent, troubled, or tempted toward crime.
 Many episodes have no rival con. For each candidate, give their name, the quote, a reason,
 `how_they_deceive` (the fake power, fake cure, cult or scam they run, or "none shown"), their type
@@ -106,7 +113,7 @@ names a real con they run, otherwise "no".
 {
   "motive_domestic": {"quote": "...", "reason": "...", "answer": "yes|no"},
   "suburban_family": {"quote": "...", "reason": "...", "answer": "yes|no"},
-  "personal_life": {"quote": "...", "reason": "...", "who": "...", "relation": "...", "answer": "yes|no"},
+  "personal_life": {"quote": "...", "reason": "...", "who": "...", "whose": "Jane|Lisbon|Cho|Rigsby|Van Pelt|Abbott|Fischer|Wylie|none", "relation": "...", "answer": "yes|no"},
   "fbi_era": {"quote": "...", "reason": "...", "answer": "yes|no"},
   "fbi_involved": {"quote": "...", "reason": "...", "answer": "yes|no"},
   "returning": {"quote": "...", "reason": "...", "what": "...", "answer": "yes|no"},
