@@ -5,63 +5,85 @@ and answer factual questions about it.
 
 1. **Use only the recap below.** Do not use anything you may know about the show from elsewhere.
    If the recap does not say something, the answer is "no" (or an empty list).
-2. **Every "yes" needs a quote:** copy a short phrase (under 30 words) **exactly** from the recap
-   that shows it. The quotes are checked automatically against the recap; a quote that isn't in the
-   recap word for word counts as "no".
-3. Answer with **JSON only**, in the exact format at the end. No text before or after it.
+2. **Most episodes are "no" for most questions.** Only answer "yes" when the recap clearly shows it.
+   When in doubt, answer "no".
+3. **For every question, first copy the evidence, then give a one-line reason, then answer.**
+   - `quote`: a short phrase (under 30 words) copied **exactly** from the recap. Quotes are checked
+     automatically; a quote that isn't in the recap word for word counts as "no".
+   - `reason`: one sentence saying how the quote meets the rule, or why nothing does.
+   - `answer`: decided only after the quote and reason.
+   If there is no evidence, leave `quote` empty, say so in `reason`, and answer "no".
+4. Answer with **JSON only**, in the exact format at the end.
 
-## Main characters
+## Who's who
 
-The main characters are: Patrick Jane, Teresa Lisbon, Kimball Cho, Wayne Rigsby, Grace Van Pelt,
-Dennis Abbott, Kim Fischer and Jason Wylie. In early episodes the team works for the CBI
-(California Bureau of Investigation); later the team works for the FBI.
+- **Main characters** (the team): Patrick Jane, Teresa Lisbon, Kimball Cho, Wayne Rigsby,
+  Grace Van Pelt, Dennis Abbott, Kim Fischer, Jason Wylie. They are main characters in every
+  episode, even when one of them is suspended or away.
+- **Colleagues and bosses** (not personal life): Virgil Minelli, J.J. LaRoche, Madeleine Hightower,
+  Gale Bertram, Sam Bosco, and other police, CBI or FBI staff, unless the recap shows they are a
+  main character's love interest or family.
+- In early episodes the team works for the **CBI** (California Bureau of Investigation), a state
+  agency. Minelli, LaRoche, Hightower and Bertram are CBI, **not FBI**. Later the team itself works
+  for the FBI.
 
 ## Questions
 
 **Q1. Domestic murder.**
 - `motive_domestic`: does the murder's motive involve an affair, or the victim's spouse or partner?
-- `suburban_family`: is the victim a member of a suburban family, killed at or near their home?
+- `suburban_family`: is the victim a member of a suburban family (e.g. a suburban father, mother or
+  child), however and wherever they were killed?
 
 **Q2. Personal life.** `personal_life`: does someone from a main character's **personal life**
-appear: their family, a friend, an ex, or a love interest, whom they knew **before** this case?
-Count visions, dreams or hallucinations of a main character's family (e.g. Jane seeing his dead
-daughter). Do **not** count: criminals or adversaries the team has met before (e.g. Red John,
-serial killers, cult leaders), or work colleagues and bosses. Give who it is and how they're related.
+appear: their family, a friend from outside work, an ex, or a love interest, whom they knew
+**before** this case? Count visions or hallucinations of a main character's family (e.g. Jane
+seeing his dead daughter). Do **not** count: the main characters themselves; colleagues and bosses
+(see above); criminals or adversaries the team met before (e.g. Red John, serial killers, cult
+leaders); people the team meets during this case.
 
 **Q3. FBI.**
 - `fbi_era`: does the main team itself work for the FBI in this episode?
-- `fbi_involved`: do FBI agents appear and take part in this episode's investigation (joining it,
-  taking it over, or obstructing it)? A mention alone does not count.
+- `fbi_involved`: do **FBI** agents (the federal bureau, not CBI) take part in this episode's
+  investigation: joining it, taking it over, or obstructing it? A mention, or an FBI agent
+  appearing for personal reasons (e.g. a date), does not count.
 
 **Q4. Returning case or antagonist.** `returning`: does a criminal, case or antagonist from an
 **earlier episode** come back or play a central part (including Red John or his associates)?
 Also give `red_john`: does Red John (or his network) play a part in this episode?
 
-**Q5. Setting.** `setting`: where does the main crime take place? Pick one:
+**Q5. Setting.** `setting`: where does the main crime take place? The quote must **name or describe
+the place**. Pick one:
 - `rural`: a small town, a farm or ranch, or a remote area
 - `suburban`: a suburb or residential neighbourhood
 - `urban`: a city
-- `unclear`: the recap doesn't say
+- `unclear`: the recap doesn't say where
 
 **Q6. Specialised world.** `world`: do the suspects form a group from one **specialised world** with
 its own roles and jargon that an ordinary viewer wouldn't know from everyday life? Examples that
-count: an orchestra, a boxing gym, a circus, a rodeo, a magic act. Examples that don't count: an
-ordinary office, a law firm, a family business, a family. If yes, name the world in 1–3 lowercase
-words (e.g. "orchestra", "boxing"); if no, give null.
+count: an orchestra, a boxing gym, a circus, a rodeo, a magic act, a professional Santa
+association. Examples that don't count: an ordinary office, a law firm, a family business, a
+family, a hospital or clinic, a prison, the police or CBI. If yes, name the world in 1–3 lowercase
+words (e.g. "orchestra", "boxing"); if no, answer "none".
 
 **Q7. Ex-cons.** `ex_cons`: list every character who is the victim, an active suspect, or a member
-of the victim's family **and** is stated to have served prison time. For each, give their name,
-their role (`victim`, `suspect` or `family`), and a quote.
-Also give `killer`: the name of the person revealed as the killer (null if none is revealed).
+of the victim's family **and** is stated to have **served prison time and been released**.
+People currently in prison, and people with only a criminal record or arrests, do **not** count.
+For each, give their name, the quote showing their prison time, a reason, and their role
+(`victim`, `suspect` or `family`).
+Also give `killer`: the name of the person revealed as the killer ("none" if none is revealed).
 
 **Q8. Young girl.** `young_girl`: does a girl roughly under 12 have a real role (victim, witness,
-the victim's daughter, or someone central to the case)? Background mentions don't count.
+the victim's daughter, or someone central to the case)? Background mentions don't count. If the
+recap doesn't show her age, answer "no".
 Also give `jane_interacts`: does Jane directly interact with her?
 
-**Q9. Rival con.** `cons`: list every character who deceives people **as a practice or profession**
-and plays a real part: someone claiming psychic or supernatural powers, a cult leader, or a
-grifter or con artist. A killer who only lies to cover up the murder does not count. For each,
-give their name, their type (`psychic`, `cult`, or `grifter`), and a quote.
+**Q9. Rival con.** `cons`: list every character who **deceives people as a practice or profession**
+and plays a real part: someone faking psychic or supernatural powers, a cult leader, someone
+selling fake cures or treatments, or a grifter or con artist. The quote must show the deception.
+Do **not** count: someone who is merely charismatic, rich or has followers; journalists or TV
+hosts; followers of a killer; a killer who only lies to cover up the murder. Many episodes have
+no rival con. For each, give their name, the quote, a reason, and their type
+(`psychic`, `cult`, or `grifter`).
 
 ## Recap
 
@@ -71,22 +93,21 @@ give their name, their type (`psychic`, `cult`, or `grifter`), and a quote.
 
 ```json
 {
-  "motive_domestic": {"answer": "yes|no", "quote": "..."},
-  "suburban_family": {"answer": "yes|no", "quote": "..."},
-  "personal_life": {"answer": "yes|no", "who": "...", "relation": "...", "quote": "..."},
-  "fbi_era": {"answer": "yes|no", "quote": "..."},
-  "fbi_involved": {"answer": "yes|no", "quote": "..."},
-  "returning": {"answer": "yes|no", "what": "...", "quote": "..."},
-  "red_john": {"answer": "yes|no", "quote": "..."},
-  "setting": {"answer": "rural|suburban|urban|unclear", "quote": "..."},
-  "world": {"answer": "orchestra or null", "quote": "..."},
-  "ex_cons": [{"name": "...", "role": "victim|suspect|family", "quote": "..."}],
-  "killer": "name or null",
-  "young_girl": {"answer": "yes|no", "who": "...", "quote": "..."},
-  "jane_interacts": {"answer": "yes|no", "quote": "..."},
-  "cons": [{"name": "...", "type": "psychic|cult|grifter", "quote": "..."}]
+  "motive_domestic": {"quote": "...", "reason": "...", "answer": "yes|no"},
+  "suburban_family": {"quote": "...", "reason": "...", "answer": "yes|no"},
+  "personal_life": {"quote": "...", "reason": "...", "who": "...", "relation": "...", "answer": "yes|no"},
+  "fbi_era": {"quote": "...", "reason": "...", "answer": "yes|no"},
+  "fbi_involved": {"quote": "...", "reason": "...", "answer": "yes|no"},
+  "returning": {"quote": "...", "reason": "...", "what": "...", "answer": "yes|no"},
+  "red_john": {"quote": "...", "reason": "...", "answer": "yes|no"},
+  "setting": {"quote": "...", "reason": "...", "answer": "rural|suburban|urban|unclear"},
+  "world": {"quote": "...", "reason": "...", "answer": "orchestra, or none"},
+  "ex_cons": [{"name": "...", "quote": "...", "reason": "...", "role": "victim|suspect|family"}],
+  "killer": "name, or none",
+  "young_girl": {"quote": "...", "reason": "...", "who": "...", "answer": "yes|no"},
+  "jane_interacts": {"quote": "...", "reason": "...", "answer": "yes|no"},
+  "cons": [{"name": "...", "quote": "...", "reason": "...", "type": "psychic|cult|grifter"}]
 }
 ```
 
-Use an empty string for `quote` when the answer is "no", and an empty list `[]` when there are
-no ex-cons or cons.
+Use an empty list `[]` when there are no ex-cons or cons.

@@ -275,3 +275,50 @@ answers factual questions only. These tags are then computed in code, not by the
   only the recap, not any outside knowledge of the show.
 - The hand-check of 30 random episodes (Section 6) compares Prabhav's own reading against these
   computed tags.
+
+### Amendment 3 (2026-11-29): tagging model, prompt v2, and one rule change
+
+**Made after a 5-episode pilot on season 3–4 episodes only, before any test-set tagging and before
+any test-set ratings were seen.**
+
+**1. Tagging model.** Tags come from `qwen2.5:14b` (Ollama, 4-bit), run on a Kaggle T4 GPU with
+temperature 0, seed 42 and a 12,288-token context. The model's exact version (digest) and the
+prompt's fingerprint are stored with every answer.
+- **Why:** the laptop's only model, `llama3.2` (3B), ran on CPU, looped on the first episode
+  (7,500+ tokens without finishing) and was abandoned.
+
+**2. Prompt v2.** The first pilot (prompt v1, 5 episodes) showed the model saying "yes" far too
+easily: personal life and rival con were "yes" in all 5 episodes, and about 13 of 19 "yes"
+answers broke the written rules (e.g. Lisbon counted as "personal life", LaRoche as FBI, a TV host
+as a psychic, current prisoners as ex-cons). Prompt v2 makes no change to what any hypothesis
+means except item 3; it clarifies the rules the model broke:
+- the model writes the quote and a one-line reason **before** each answer;
+- "most episodes are 'no'; when in doubt, answer 'no'";
+- named lists of main characters and of colleagues/bosses (Minelli, LaRoche, Hightower, Bertram,
+  Bosco), and that they are CBI, not FBI;
+- ex-con = served prison time **and was released**; current prisoners and criminal records alone
+  don't count;
+- rival con requires **deception** (fake powers, fake cures or treatments, scams); charisma, money
+  or followers alone don't count; journalists and a killer's followers don't count;
+- specialised-world examples added (a professional Santa association counts; a hospital, a
+  prison, or the police don't);
+- the setting quote must name or describe the place;
+- an FBI agent appearing for personal reasons doesn't count as FBI involvement.
+
+**3. H1 widened.** `suburban_family` now counts any victim from a suburban family, **however and
+wherever** they were killed (previously: killed at or near home). H1 = `motive_domestic` OR
+`suburban_family` as before.
+- **Why:** in the pilot, a suburban father killed through a clinic's cover-up was the kind of
+  episode the hunch is about, but didn't meet the "at home" rule. Decided from the episode's
+  content, not from its rating.
+
+**4. A check set before the full run.** The practice set (the 5 pilot episodes) was used to fix the
+prompt, so it can't fairly test the fixed prompt. Prompt v2 is therefore also run on a **check
+set** of 5 other season 3–4 episodes, which Prabhav judges before seeing any further prompt
+changes. If prompt v2 still breaks the rules often on the check set, the prompt is revised again
+(and recorded here) before the full run. The tags used in the analysis all come from one final
+prompt version.
+
+**5. Not added:** a "team shake-up" hunch (e.g. Lisbon suspended, Jane with a new team) came up
+while reviewing the pilot. Because it was formed after seeing tagger output, it is not a
+confirmatory hypothesis; if it is ever examined, it is reported as exploratory.
