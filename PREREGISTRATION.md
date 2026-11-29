@@ -1,0 +1,193 @@
+# Preregistration: What makes a Mentalist episode great?
+
+**Author:** Prabhav Pradeep
+**Status:** DRAFT. Not yet frozen. I saw some season 3–4 ratings while forming the hypotheses;
+no other ratings have been looked at.
+
+## 1. Question
+
+I was binging the show "The Mentalist" after a hectic semester, and I couldn't help but notice, there was some kind of formula behind certain episodes that I liked very much, and the other viewers in IMDb also agree. 
+
+So it got me to thinking "What makes a great Mentalist episode"
+
+Then I decide to look for clues and patterns, and binged season 3 and 4 and here are the patterns I found:
+
+**My main hunch (the one I'd bet on most):**
+
+- **Rival con:** an episode is a certified banger when there's another "psychic" or con in the game:
+  Bret Stiles, Kristina Frye, or some one-episode fake psychic trying to mislead the client (H9).
+
+**Hunches I expect to make an episode better:**
+
+- **Personal life:** someone from a main character's personal life shows up, like Lisbon's brother or Jane's imagined daughter (H2).
+- **FBI:** the FBI is involved in the case (H3).
+- **Returning case:** an old case, criminal or villain comes back, Red John included (H4).
+- **Cho talks:** Cho gets a lot of dialogue (H5).
+- **Rural:** the crime happens in a small town, on a farm or ranch, or somewhere remote (H6a).
+- **New world:** the suspects all come from a specialised world the show hasn't done before, like an orchestra or a boxing gym (H6b).
+- **Ex-con:** the victim, a suspect or a family member has done prison time (H7).
+- **Young girl:** a little girl has a real role in the episode, because Jane sees his own daughter in her (H8).
+
+**The hunch I expect to make an episode worse:**
+
+- **Domestic murder:** an affair or spouse motive, or a suburban family killed at home (H1).
+
+**Side questions** (reported, but not counted as findings):
+
+- Does a specialised world still help the second time the show uses it? (H6b′)
+- Is an ex-con better as a red herring, i.e. not the killer? (H7b)
+- Does the returning-case effect hold up once Red John episodes are removed? (H4′)
+- Does the young-girl effect get stronger when Jane interacts with her directly? (H8b)
+- Does the rival-con effect hold for one-off cons only, without recurring characters like Bret or Kristina? (H9b)
+
+The hypotheses come from seasons 3 and 4, but I will test them on the other seasons
+(1, 2, 5, 6 and 7) to see what happens. The patterns were picked by watching seasons 3–4, so
+those episodes can't fairly test them.
+
+
+## 2. Outcome
+
+Each episode's IMDb rating, converted to a **within-season z-score**:
+(episode rating − season mean) / season SD.
+
+Why within-season: we want to find what makes an episode good *compared to the episodes around it*.
+If we don't normalize within each season, an episode from a good season looks better just because
+the whole season was rated higher, and we can't tell if the episode itself is better or it's just a
+season effect. So we compare each episode to its own season.
+
+**Which episodes:**
+- **Test set (confirmatory):** seasons 1, 2, 5, 6 and 7, about 103 episodes.
+- **Source set (reported separately):** seasons 3 and 4, about 48 episodes, where the
+  hypotheses came from. Results here are expected to look better and are not counted as evidence.
+- The z-score is computed within each season, so the split does not change any episode's score.
+
+## 3. Hypotheses
+
+### Primary (tested alone at α = 0.05, no correction)
+
+| # | Hypothesis | Expected direction |
+|---|---|---|
+| H9 | A rival con (fake psychic, cult leader or grifter) plays a real part | higher |
+
+### Secondary (Holm-corrected across these 9)
+
+| # | Hypothesis | Expected direction |
+|---|---|---|
+| H1 | Domestic murder: affair/spouse motive, or a suburban family killing | lower |
+| H2 | A character from a main character's personal life appears | higher |
+| H3 | The FBI is involved in the case | higher |
+| H4 | A previous case or recurring antagonist returns (incl. Red John) | higher |
+| H5 | Cho has substantial dialogue (only the 38 episodes with transcripts) | higher |
+| H6a | Rural setting | higher |
+| H6b | The suspects come from a specialised world the show hasn't used before | higher |
+| H7 | An ex-con is among the victim, active suspects or family | higher |
+| H8 | A girl under 12 has a real role in the episode | higher |
+
+### Exploratory (reported, but not counted as findings)
+
+| # | Hypothesis | Expected direction |
+|---|---|---|
+| H6b′ | The suspects come from a specialised world the show has used before | higher |
+| H7b | The ex-con is a red herring (not the killer) | higher |
+| H4′ | H4 rerun with Red John episodes removed | higher |
+| H8b | Jane directly interacts with the girl | higher |
+| H9b | H9 restricted to one-off cons (recurring cons excluded) | higher |
+
+## 4. Tag definitions
+
+Each tag is 0 or 1 unless stated otherwise.
+
+- **H1, domestic murder:** 1 if **either** the motive involves an affair or a spouse/partner,
+  **or** the victim is a member of a suburban family killed at or around home.
+  Motive and setting are deliberately combined, so a significant H1 cannot say which one drives it.
+- **H2, personal-life episode:** 1 if a character from a main character's personal life appears:
+  family, someone from their past, or a love interest, whether real, imagined or a vision
+  (e.g. Lisbon's brother, Jane's imagined daughter). The actor's fame does not matter.
+  Characters who exist only for that week's case do not count.
+- **H3, FBI:** 1 if FBI agents are actively working the case (on screen, investigating or taking
+  over). A passing mention of the FBI does not count.
+- **H4, returning case or antagonist:** 1 if a criminal, case or antagonist from an earlier
+  episode appears or is central to the plot. Red John episodes count.
+- **H5, Cho dialogue:** Cho's share of all spoken lines in the transcript, used as a number
+  (not a 0/1 tag). The effect is reported per 10 percentage points of share.
+  Speaker names must be cleaned first (the transcripts have typos such as "Libson").
+- **H6a, rural:** 1 if the main crime location is a small town, a farm or ranch, or a remote area,
+  not a city or suburb. An episode cannot be tagged both rural and suburban (H1).
+- **H6b, specialised world:** the suspects form an ensemble from a specialised world with its
+  own roles and jargon that a viewer wouldn't know from everyday life (e.g. an orchestra: the
+  conductor, the oboist, the violinist). Ordinary workplaces (offices, law firms, family businesses)
+  do not count. Coded as one of three values, tagged **in episode order** with a running list of
+  worlds already used:
+  - `none`: no specialised ensemble
+  - `world_first`: a specialised world the show hasn't used before (tests H6b)
+  - `world_repeat`: a specialised world the show has used before (tests H6b′)
+- **H7, ex-con:** 1 if the victim, an active suspect, or a family member of the victim is stated
+  to have served prison time. The killer counts.
+- **H7b, red herring:** 1 if H7 = 1 and the ex-con is **not** the killer.
+- **H8, young girl:** 1 if a girl roughly under 12 has a real role: a victim, a witness, the
+  victim's daughter, or someone central to the case. Background extras do not count.
+  Overlaps with H2 when Jane's imagined daughter appears; co-occurrence is reported after tagging.
+  Summaries may leave children out, so this tag gets extra attention in the hand-check.
+- **H8b, Jane and the girl:** 1 if H8 = 1 and Jane directly interacts with her on screen.
+- **H9, rival con:** 1 if a character who deceives people **as a practice or profession** plays a
+  real part in the episode: someone claiming psychic or supernatural powers, a cult leader, or a
+  grifter/con artist. Recurring (e.g. Bret Stiles, Kristina Frye) and one-off characters both count.
+  A killer who only lies to cover up the murder does not count.
+- **H9b, one-off con:** 1 if H9 = 1 and the con character appears in no other episode.
+  Separates "the con" from "a familiar recurring face" (which overlaps with H4 and sometimes H2).
+
+## 5. Data sources
+
+- **Ratings:** IMDb datasets (`title.episode`, `title.ratings`), all ~151 episodes
+  (test set ~103, source set ~48).
+- **H1–H4, H6a, H6b, H7, H8, H9:** episode plot summaries (Wikipedia episode lists). The source of
+  every summary is recorded.
+- **H5:** the 38 matched transcripts, using speaker labels. All 38 are from the test set
+  (12 from S1, 20 from S2, 6 from S6).
+
+## 6. Tagging procedure
+
+1. An LLM tags each episode from its summary, with a one-line justification per tag.
+2. Ratings are **not** in the file used for tagging.
+3. H6b is tagged in episode order.
+4. Prabhav hand-checks a random 30 episodes and reports agreement per tag. If agreement is poor,
+   the prompt is fixed and the tagging is rerun (before ratings are seen).
+5. The tags are frozen and committed **before** the ratings are joined.
+
+## 7. Analysis plan
+
+- **Confirmatory results use the test set only** (seasons 1, 2, 5, 6, 7).
+- One regression: rating z ~ H1 + H2 + H3 + H4 + H6a + H6b(3 levels) + H7 + H8 + H9 + season fixed effects,
+  with robust (HC3) standard errors.
+- Tags may overlap (an episode can have several). After tagging, a co-occurrence table is
+  reported; if two tags almost always appear together, their effects are flagged as not separable.
+- The same regression is run on the source set (seasons 3–4) and reported side by side, labelled
+  as in-sample. If an effect is strong in S3–4 but vanishes in the test set, that's a sign the
+  pattern was specific to the episodes I watched.
+- H5 is tested in a separate model on the 38 transcript episodes, because adding it to the main
+  model would cut that model to 38 episodes.
+- One-sided tests in the stated directions.
+- **Primary:** H9 at α = 0.05 with no correction.
+- **Secondary:** Holm correction across the 9 secondary tests (H1–H8, with H6a and H6b separate).
+- Report effect sizes (in z units) with 95% CIs, not just p-values.
+- A rough power calculation: the smallest effect detectable with ~103 test episodes (and with 38 for H5).
+- H4 is also reported with Red John episodes removed.
+- **Note on season 7:** it has only ~13 episodes, so its within-season z-scores are noisier.
+
+## 8. What would change my mind
+
+I will drop a hunch if there isn't a strong relation between the tag and the ratings: say we
+identify all the episodes with a rival con, but their average rating is not much higher than the
+average of their season.
+
+To make "not much higher" exact, the **smallest effect that matters is 0.3** (tagged episodes sit at
+least 0.3 season-SDs above their season average; for H1, 0.3 below). For each hunch, using its
+95% CI in the test set:
+
+| Result | Verdict |
+|---|---|
+| CI entirely above 0 (and passes the correction for secondary hunches) | **Supported** |
+| CI entirely below 0.3 | **Dropped**: any effect is too small to matter |
+| CI includes both 0 and 0.3 | **Can't tell**: not enough episodes to decide |
+
+For H5 (Cho, a number not a tag), "0.3" means 0.3 z per 10 percentage points of Cho's line share.
