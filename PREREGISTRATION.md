@@ -234,3 +234,44 @@ No tags exist yet.
   contains Mentalist ratings, so it is not opened or used.
 
 **Credit:** fan-wiki and Wikipedia text are licensed CC BY-SA; any write-up credits both sources.
+
+### Amendment 2 (2026-11-29): tag clarifications and how the tagger works
+
+**Made before any tagging and before any test-set ratings were seen.**
+
+**1. H2 (personal life) clarified.** Personal life means family, friends, exes or love interests
+whom a main character knew **before** the case, including visions or hallucinations of a main
+character's family. It does **not** include criminals or adversaries the team met before (those are
+H4 and H9), or work colleagues and bosses.
+- **Why:** the original wording ("someone from their past") would have counted Red John and other
+  recurring villains, overlapping heavily with H4 and H9.
+
+**2. H3 (FBI) is tested on CBI-era episodes only.**
+- **What:** from partway through season 6 the main team itself works for the FBI. The tagger reports
+  `fbi_era` for every episode, and H3 is estimated only on episodes where `fbi_era` = no. In the
+  main regression, H3 is set to 0 for FBI-era episodes and an `fbi_era` indicator is added, so H3's
+  coefficient compares CBI-era episodes only.
+- **Why:** in the FBI era, "the FBI is involved" is true of every episode, so the tag would only
+  mark late seasons rather than test the hunch "the FBI stepping in makes a better episode".
+- This reduces H3's effective sample; its power is reported separately.
+
+**3. The tagger extracts facts; code applies the rules.** The LLM (prompt in `tagging_prompt.md`)
+answers factual questions only. These tags are then computed in code, not by the LLM:
+- **H1** = `motive_domestic` OR `suburban_family`.
+- **H6a** = `setting` is `rural`.
+- **H6b**: walking through episodes in broadcast order, `world_first` if the episode's `world` has
+  not appeared in any earlier episode, `world_repeat` if it has, `none` if `world` is null.
+- **H7** = at least one ex-con listed. **H7b** = at least one ex-con who is not the `killer`.
+- **H8** = `young_girl`. **H8b** = `young_girl` AND `jane_interacts`.
+- **H9** = at least one con listed. **H9b** = H9 and none of the episode's con characters appear in
+  any other episode's con list.
+- **H4′** = H4 rerun excluding episodes where `red_john` = yes.
+
+**4. Evidence checks.**
+- Every "yes" must come with a quote. Code checks that each quote appears word for word in the
+  recap (ignoring case and spacing). A "yes" whose quote is not found is set to "no", and the
+  number of such cases is reported.
+- The tagger sees only the recap: no title, season, episode number or ratings. It is told to use
+  only the recap, not any outside knowledge of the show.
+- The hand-check of 30 random episodes (Section 6) compares Prabhav's own reading against these
+  computed tags.
