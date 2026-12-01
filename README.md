@@ -7,27 +7,27 @@
 Every streaming platform, studio and ad-tech company is chasing the same question I chased here: **what about a piece of content makes people like it?** The catch is that the answer lives in subjective stuff, like story, characters, tone and setting, while the outcome they're optimising (ratings, watch time, clicks) is a number. So the real work is turning story into data ->
 
 1. **Measure the subjective thing.** Take something fuzzy ("this episode has a rival con artist") and turn it into a tag you can defend, for every single piece of content. Netflix famously paid people to hand-tag its whole catalogue into thousands of micro-genres. Today an LLM can read the text and do it in hours, and that's what I did here: a local LLM read 151 recaps and pulled out yes/no facts, each backed by a quote.
-2. **Check the measurement.** An LLM that tags confidently but wrongly is worse than useless. So I checked the tags against a second rater on 30 episodes, ruled on every disagreement, and threw out the tags that failed. This is the step most "we used AI to analyse X" projects skip.
-3. **Don't fool yourself with the result.** If you test a million hypotheses you WILL find patterns, and most of them will be noise. So I wrote my hunches down before seeing a single rating, tested them on seasons they didn't come from, corrected for testing many at once, and worked out how big an effect my data could even detect.
+2. **Check the measurement.** An LLM that tags confidently but wrongly is worse than useless. So I checked the tags against a second rater on 30 episodes, ruled on every disagreement, and marked the hunches whose tags failed as "can't tell", whatever their result. This is the step most "we used AI to analyse X" projects skip.
+3. **Don't fool yourself with the result.** If you test a million hypotheses you WILL find patterns, and most of them will be noise. So I wrote my hunches down before seeing any ratings from the test seasons (I had seen some S3–S4 ones), tested them on seasons they didn't come from, corrected for testing many at once, and worked out how big an effect my data could even detect.
 
 Why this matters for NLP: steps 1 and 2 are applied NLP in its most useful form. They're information extraction, LLM-as-annotator, and grounding every answer in the source text so the model can't just make things up. The same pipeline works on scripts, reviews, ad copy, support tickets or anything else where the signal is buried in text.
 
-And the output isn't just "the model says so". It's actual subject knowledge you can act on: in this show, **the central villain arc carries the ratings**, and the episodes I *remembered* as great (rival cons) weren't the ones people *rated* as great. That gap between "memorable" and "rated highly" is exactly what a writers' room or a content team would want to know.
+And the output isn't just "the model says so". It's actual subject knowledge you can act on: in this show, **the central villain arc is the one clear signal in the ratings** (exploratory, so it needs confirming), and the episodes I *remembered* as great (rival cons) showed no sign of being *rated* higher. That gap between "memorable" and "rated highly" is exactly what a writers' room or a content team would want to know.
 
 It's a small step: one show, 151 episodes. But it's the same discipline at toy scale.
 
 **TL;DR**
 - **Question:** do my binge-watching hunches about what makes a great episode predict IMDb ratings?
 - **Method:** I preregistered 9 hunches. A local LLM tagged all 151 fan-wiki recaps, and I checked the tags by hand on 30 episodes. A regression then predicted within-season ratings, tested on 103 episodes from seasons I didn't form the hunches on.
-- **Result:** my favourite hunch (rival con episodes) did nothing. The one thing that clearly moves ratings is Red John: about +1 season-SD, even after controlling for premieres and finales.
+- **Result:** my favourite hunch (rival con episodes) showed no sign of a bump (-0.08), though 103 episodes can't rule out a small one. The one clear positive signal is Red John: about +1 season-SD, even after controlling for premieres and finales. It's exploratory, and every preregistered hunch came out "can't tell".
 
-![Each hunch's effect on rating with its 95% confidence interval. Only Red John sits clearly above zero.](analysis/chart.png)
+![Each hunch's effect on rating with its 95% confidence interval. Red John is the one clear positive signal.](analysis/chart.png)
 
 Recently, I have been blowing off a lot of work by binging "The Mentalist", but work always catches up, so I thought, hey, maybe I can combine both. So this is my reply to my mother, who says "Questions won't come from the TV show you watch".
 
 The main motivation: I couldn't help noticing that some episodes were distinctly better than the others, despite the show having a very formulaic structure. So I thought, if most of the episode structure is invariant, then there must be some key recurring aspects that make an episode great.
 
-So while I kept binging, I kept an eye out for patterns, without looking up the IMDb ratings or anything. Then, to test my hunches on what makes a great episode, I decided to do this project. And obviously, because I had so much time on my hands and a complete aversion to touching grass.
+So while I kept binging, I kept an eye out for patterns, without systematically looking up the IMDb ratings (I did see some S3–S4 ones along the way, as the preregistration says). Then, to test my hunches on what makes a great episode, I decided to do this project. And obviously, because I had so much time on my hands and a complete aversion to touching grass.
 
 So, bear with me, and let's have some fun!
 
@@ -87,7 +87,7 @@ Tagging 151 episodes by hand would mean rewatching or reading through entire sea
 
 So, to make this smoother and more "PEAK", I got an LLM to do it for me: a local LLM (Qwen 2.5 14B, run on a free Kaggle GPU) read each episode's recap and answered factual questions, with a quote from the recap as proof. Code then turned the answers into yes/no tags, using the exact rules from the preregistration, and threw out any "yes" whose quote wasn't actually in the recap.
 
-Why recaps and not transcripts? Transcripts only exist for 38 of the 151 episodes, and even where they exist:
+Why recaps and not transcripts? I only had transcripts for 38 of the 151 episodes, and even with those:
 
 A. A lot is shown or implied, never said. The setting could be rural without a single line of dialogue saying so.
 B. The age and relationships of characters aren't clear, because in a transcript they're just a name.
@@ -147,20 +147,20 @@ Now this is the grand reveal, and the results weren't what I hoped for:
 | H7 criminal past | 29 | +0.08 | -0.37 to +0.53 | can't tell |
 | H8 young girl | 7 | +0.68 | -0.24 to +1.60 | can't tell |
 
-*Test set: S1, 2, 5, 6, 7 (103 episodes). The chart at the top shows the same numbers.*
+*Test set: S1, 2, 5, 6, 7 (103 episodes). The chart at the top shows the same numbers. All the verdicts are "can't tell", so read the notes below as leans, not results.*
 
 My rudimentary carbon-based pattern recognition system took two major slaps:
 
-1. **The rival con episodes were just like any other episode** (-0.08). I was simply biased because I liked watching Jane go head to head with another mid psychic. I wasn't ready to let up, so I checked whether the claim at least held in S3–S4, where it came from. Disappointed there too, nohh... -0.03, basically zero. So it isn't "true in the episodes I watched, false elsewhere": it was never in the ratings. Those episodes are memorable, not higher-rated.
+1. **The rival con episodes were just like any other episode** (-0.08). I was simply biased because I liked watching Jane go head to head with another mid psychic. I wasn't ready to let up, so I checked whether the claim at least held in S3–S4, where it came from. Disappointed there too, nohh... -0.03, basically zero. So there's no sign of it even in the seasons that gave me the hunch. Memorable, but not visibly higher-rated. (The intervals are wide and the tag is noisy, so officially: can't tell.)
 
-2. **Viewers didn't like the rural procedurals** (-0.57, and the same direction in S3–S4). I liked them for being gritty, mysterious and scary, but those same things can put off comfort watchers. Interesting finding, but lightly held: the rural tag failed the hand-check (it caught only 3 of the 7 rural episodes), so it's a lean, not a result.
+2. **Viewers didn't seem to like the rural procedurals** (-0.57, and the same direction in S3–S4). I liked them for being gritty, mysterious and scary, but those same things can put off comfort watchers. Interesting finding, but lightly held: the rural tag failed the hand-check (it caught only 3 of the 7 rural episodes), so it's a lean, not a result.
 
 The only chit I called that kind of paid off was **H8, the episode has a young girl in it** at +0.68. It makes sense, because these kids usually open a window into Jane's emotional state and his grief, and bring depth to the show. But it's not concrete: only 7 episodes, and after the correction it's nowhere near significant.
 
-**What does predict the ratings? Red John.** This is the most robust result I got, and I tested it from multiple angles:
-EVERY EPISODE RELATED TO RED JOHN IS A CERTIFIED BANGER. Red John episodes rate +1.33 season-SDs above the rest of their season (95% CI +0.70 to +1.96). In plain words, a typical Red John episode beats roughly 9 out of 10 episodes in its season. The same pattern shows up in S3–S4 (+1.00 for H4).
+**What does predict the ratings? Red John.** This is the strongest signal I got, and I tested it from multiple angles:
+RED JOHN EPISODES ARE (ALMOST ALWAYS) CERTIFIED BANGERS. With everything else in the model held fixed, the 20 Red John episodes rate +1.33 season-SDs higher (95% CI +0.70 to +1.96). In the raw ratings, a typical one beats about 85% of its season, and 17 of the 20 are above their season's average. The same pattern shows up in S3–S4 (+1.00 for H4).
 
-Then I went one step further: is this Red John, or just a coincidence because Red John usually appears in premieres and finales? The premiere/finale control shows that premieres and finales do get their own bump (+0.87), but RED JOHN STILL HOLDS UP at +1.04 (CI +0.25 to +1.84) on top of that.
+Then I went one step further: is this Red John, or just a coincidence because Red John usually appears in premieres and finales? The premiere/finale control shows that premieres and finales seem to get their own bump (+0.87, CI -0.05 to +1.79), but RED JOHN STILL HOLDS UP at +1.04 (CI +0.25 to +1.84) on top of that.
 
 One honest asterisk: "Red John on his own" wasn't one of my preregistered hunches, it came out of splitting H4. So it's exploratory: a strong pattern, not a confirmed result. (And returning cases *without* Red John? Only 2 episodes were tagged, so that test told us nothing.)
 
@@ -195,7 +195,7 @@ Those are my 2 cents. One caveat: I spotted this after the fact, while looking a
 
 ## What's in this repo
 
-Start with [PREREGISTRATION.md](PREREGISTRATION.md): the hunches and rules, written before any ratings were seen, with dated amendments.
+Start with [PREREGISTRATION.md](PREREGISTRATION.md): the hunches and rules, written before any test-season ratings were seen (some S3–S4 ratings had been), with dated amendments.
 
 ```
 PREREGISTRATION.md   the hunches and rules, before any ratings

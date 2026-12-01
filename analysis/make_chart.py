@@ -3,7 +3,7 @@
     python make_chart.py      -> chart.png
 
 Confirmatory numbers come from results.csv (made by analyze.py). The two exploratory Red John
-rows are copied from analyze.py's printed output, since it doesn't save them to a file.
+effects are copied from analyze.py's printed output, since it doesn't save them to a file.
 """
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -15,9 +15,11 @@ LABELS = {"H9": "H9 rival con (primary)", "H1": "H1 domestic murder", "H2": "H2 
           "H3": "H3 FBI involved", "H4": "H4 returning / Red John", "H6a": "H6a rural",
           "world_first": "H6b new world", "H7": "H7 criminal past", "H8": "H8 young girl"}
 UNRELIABLE = {"H4", "H6a", "world_first"}
+_t = pd.read_csv(ROOT / "data" / "tags.csv")
+N_RJ = int(_t.loc[_t["season"].isin([1, 2, 5, 6, 7]), "red_john"].sum())
 EXPLORATORY = [   # (label, n, effect, ci_low, ci_high), from analyze.py's EXPLORATORY sections
-    ("Red John", 22, 1.33, 0.70, 1.96),
-    ("Red John, premiere/finale controlled", 22, 1.04, 0.25, 1.84),
+    ("Red John", N_RJ, 1.33, 0.70, 1.96),
+    ("Red John, premiere/finale controlled", N_RJ, 1.04, 0.25, 1.84),
 ]
 
 BLUE, ORANGE = "#257de0", "#f47230"   # validated pair (dataviz palette slots 1 and 2)
@@ -27,8 +29,6 @@ res = pd.read_csv(ROOT / "analysis" / "results.csv")
 rows = [(LABELS[r.hypothesis], r.n_tagged, r.coef, r.ci_low, r.ci_high,
          "unreliable" if r.hypothesis in UNRELIABLE else "reliable") for r in res.itertuples()]
 rows += [(lab, n, e, lo, hi, "exploratory") for lab, n, e, lo, hi in EXPLORATORY]
-rn = next(r[1] for r in rows if r[0].startswith("H4"))
-assert rn == EXPLORATORY[0][1], "Red John n should match H4's n on the test set"
 
 fig, ax = plt.subplots(figsize=(8, 5.6), dpi=200)
 gap = 0.8                                  # extra space before the exploratory block
@@ -69,7 +69,7 @@ h = [ax.scatter([], [], s=50, color=BLUE, linewidths=2, edgecolors=BLUE),
 ax.legend(h, ["tag passed hand-check", "tag failed hand-check", "exploratory"],
           loc="lower right", fontsize=8, frameon=False, bbox_to_anchor=(1.0, -0.17), ncol=3)
 
-ax.set_title("Only Red John moves the ratings\n", loc="left", fontsize=12.5, color=INK,
+ax.set_title("Red John is the one clear positive signal\n", loc="left", fontsize=12.5, color=INK,
              fontweight="bold")
 ax.text(0, 1.035, "Test set: seasons 1, 2, 5, 6, 7 (103 episodes). Effect vs. the rest of the same season.",
         transform=ax.transAxes, fontsize=8.5, color=INK2)

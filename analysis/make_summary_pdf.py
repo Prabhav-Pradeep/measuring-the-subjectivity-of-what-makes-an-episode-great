@@ -47,13 +47,13 @@ story = [
     *bullets([
         "<b>Measure the subjective thing:</b> a local LLM read 151 episode recaps and pulled out yes/no facts, each "
         "backed by a quote from the recap (applied NLP: information extraction, LLM-as-annotator, grounded answers).",
-        "<b>Check the measurement:</b> a second rater on 30 episodes, every disagreement ruled on by me, failing tags "
-        "thrown out. The step most \"we used AI to analyse X\" projects skip.",
+        "<b>Check the measurement:</b> a second rater on 30 episodes, every disagreement ruled on by me, hunches "
+        "with failing tags marked \"can't tell\". The step most \"we used AI to analyse X\" projects skip.",
         "<b>Don't fool yourself:</b> test a million hypotheses and you WILL find noise that looks like gold. So I "
-        "wrote the hunches down before seeing a single rating and tested them on seasons they didn't come from.",
+        "wrote the hunches down before seeing any test-season ratings and tested them on seasons they didn't come from.",
     ]),
     Paragraph("A small step (one show, 151 episodes), but the same discipline at toy scale. And it produces real "
-              "subject knowledge: the episodes I <i>remembered</i> as great weren't the ones people <i>rated</i> as great.", P),
+              "subject knowledge: the episodes I <i>remembered</i> as great showed no sign of being <i>rated</i> higher.", P),
 
     Paragraph("The question", H2),
     Paragraph("I binged The Mentalist and noticed some episodes were distinctly better, despite a very formulaic "
@@ -78,10 +78,10 @@ story = [
 
     Paragraph("How I tested it", H2),
     *bullets([
-        "<b>Preregistered:</b> hunches and rules committed before seeing any ratings, with dated amendments.",
+        "<b>Preregistered:</b> hunches and rules committed before seeing any test-season ratings (I had seen some S3-S4 ones), with dated amendments.",
         "<b>Held-out test:</b> the hunches came from S3-S4, so the real test is S1, 2, 5, 6, 7 (103 episodes). "
         "S3-S4 is reported separately as \"in-sample\".",
-        "<b>Tagging:</b> Qwen 2.5 14B on a free Kaggle GPU read each fan-wiki recap (transcripts exist for only 38 "
+        "<b>Tagging:</b> Qwen 2.5 14B on a free Kaggle GPU read each fan-wiki recap (I had transcripts for only 38 "
         "episodes, and they miss what's shown but never said). Code turned answers into tags and threw out any \"yes\" "
         "whose quote wasn't really in the recap. 5 prompt versions, tuned only on S3-S4, then frozen.",
         "<b>Hand-check:</b> 30 random episodes tagged blind by Claude; I ruled on all 60 disagreements. Tags that "
@@ -97,12 +97,13 @@ story = [
     Image(str(ROOT / "analysis" / "chart.png"), width=138 * mm, height=138 * mm * 1096 / 1630),
     Spacer(1, 4),
     *bullets([
-        "<b>My favourite hunch was wrong.</b> Rival con episodes rate like any other episode (-0.08), and not even in "
-        "S3-S4 where the hunch came from (-0.03). Memorable, not higher-rated.",
-        "<b>EVERY RED JOHN EPISODE IS A CERTIFIED BANGER.</b> +1.33 season-SDs (95% CI +0.70 to +1.96): a typical Red "
-        "John episode beats about 9 in 10 episodes of its season. Premieres and finales get their own bump (+0.87), "
+        "<b>Every preregistered hunch came out \"can't tell\"</b>, so these are leans, not results.",
+        "<b>No sign of my favourite hunch.</b> Rival con episodes rate like any other (-0.08), even in S3-S4 where "
+        "the hunch came from (-0.03). Memorable, not visibly higher-rated, though a small effect can't be ruled out.",
+        "<b>RED JOHN EPISODES ARE (ALMOST ALWAYS) CERTIFIED BANGERS.</b> +1.33 season-SDs (95% CI +0.70 to +1.96); in raw "
+        "ratings a typical one beats about 85% of its season. Premieres and finales seem to get a bump too (+0.87), "
         "but Red John still holds at +1.04 on top. Exploratory, since \"Red John alone\" came from splitting H4.",
-        "<b>Rural went the other way</b> (-0.57). Gritty and scary for me, not for comfort watchers. Lightly held: "
+        "<b>Rural leaned the other way</b> (-0.57). Gritty and scary for me, not for comfort watchers. Lightly held: "
         "the rural tag failed the hand-check.",
         "<b>Young girl</b> leans positive (+0.68), but on only 7 episodes.",
         "<b>Why so much \"can't tell\":</b> 103 episodes can only catch effects of about 0.6 season-SDs and up. "
